@@ -94,6 +94,14 @@ WEB-Asignment/
 │   └── bai-tap-1/                  # Bài tập 1: Ứng dụng React 18 CRUD Quản lý Người dùng
 │       └── index.html              # Standalone React App (Functional Components, Hooks, State Lifting)
 │
+├── assignment-07/                  # [Module độc lập Assignment 7]
+│   ├── index.html                  # Cây thư mục điều hướng Assignment 7
+│   ├── README.md                   # Tổng quan bài tập Web API RBAC
+│   ├── nhiem-vu-1-review-api.md    # Nhiệm vụ 1: Review 26 lỗi thiết kế API Nhóm 07
+│   ├── nhiem-vu-2-thiet-ke-api.md  # Nhiệm vụ 2: Đặc tả RESTful API IAM Portal (6 phần)
+│   └── bai-tap-1/                  # Trang tra cứu trực quan Review & Đặc tả API
+│       └── index.html              # Standalone HTML/JS viewer (Academic Monospace Minimalism)
+│
 ├── shared/                         # [DESIGN SYSTEM] Tài nguyên dùng chung chuẩn hóa
 │   └── css/
 │       └── design-tokens.css       # Biến CSS (:root) & Utility classes cho toàn bộ repo

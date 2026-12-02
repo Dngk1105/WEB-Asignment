@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment 07 - Web API RBAC - Dunght</title>
+    <link rel="stylesheet" href="../shared/css/design-tokens.css">
+    <style>
+        body {
+            font-family: 'CaskaydiaCove Nerd Font Mono', 'Consolas', 'Monaco', 'Courier New', monospace;
+            background-color: #f8fafc;
+            color: #1e293b;
+            padding: 30px 20px;
+            max-width: 900px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        header {
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 16px;
+            margin-bottom: 24px;
+        }
+
+        .back-link {
+            font-size: 14px;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-size: 24px;
+            color: #0f172a;
+            margin-bottom: 8px;
+        }
+
+        .info {
+            color: #475569;
+            font-size: 15px;
+        }
+
+        .info span {
+            margin-right: 18px;
+        }
+
+        .tree-container {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 24px 28px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .tree-title {
+            font-weight: 700;
+            font-size: 17px;
+            color: #0f172a;
+            margin-bottom: 16px;
+        }
+
+        ul.tree {
+            list-style: none;
+            padding-left: 20px;
+            font-family: 'CaskaydiaCove Nerd Font Mono', 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 14px;
+        }
+
+        ul.tree ul {
+            list-style: none;
+            padding-left: 26px;
+            border-left: 1px dashed #94a3b8;
+            margin: 4px 0 8px 10px;
+        }
+
+        ul.tree li {
+            margin: 6px 0;
+            position: relative;
+        }
+
+        ul.tree li::before {
+            content: "";
+            position: absolute;
+            top: 11px;
+            left: -16px;
+            width: 12px;
+            height: 1px;
+            border-top: 1px dashed #94a3b8;
+        }
+
+        ul.tree>li::before {
+            display: none;
+        }
+
+        .folder {
+            font-weight: 700;
+            color: #1e40af;
+        }
+
+        a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+            color: #1d4ed8;
+        }
+
+        .desc {
+            color: #475569;
+            font-size: 13px;
+        }
+
+        footer {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 13px;
+            color: #94a3b8;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="../index.html" class="back-link">&larr; Về trang chủ</a>
+        <h1>Assignment 07 - Web API &amp; Phân quyền RBAC</h1>
+        <div class="info">
+            <span><strong>Hà Tuấn Dũng - 20235299</strong></span>
+            <span><strong>GitHub:</strong> <a
+                    href="https://github.com/Dngk1105/WEB-Asignment/tree/main/assignment-07"
+                    target="_blank">Dngk1105/WEB-Asignment/assignment-07</a></span>
+        </div>
+    </header>
+
+    <div class="tree-container">
+        <div class="tree-title">Cấu trúc thư mục Assignment 07</div>
+
+        <ul class="tree" style="padding-left: 0;">
+            <li>
+                <span class="folder">assignment-07/</span>
+                <ul>
+                    <li><a href="./index.html">index.html</a> <span class="desc">— Trang điều hướng Assignment 07</span></li>
+                    <li style="margin-top: 6px;">
+                        <span class="folder"><a href="./bai-tap-1/index.html">bai-tap-1/</a></span>
+                        <ul>
+                            <li><a href="./bai-tap-1/index.html">index.html</a> <span class="desc">— Trang tra cứu trực quan Review &amp; Đặc tả API RBAC</span></li>
+                        </ul>
+                    </li>
+                    <li style="margin-top: 6px;">
+                        <a href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-07/nhiem-vu-1-review-api.md"
+                            target="_blank">nhiem-vu-1-review-api.md</a>
+                        <span class="desc">— Nhiệm vụ 1: Review 26 lỗi thiết kế API Nhóm 07</span>
+                    </li>
+                    <li style="margin-top: 6px;">
+                        <a href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-07/nhiem-vu-2-thiet-ke-api.md"
+                            target="_blank">nhiem-vu-2-thiet-ke-api.md</a>
+                        <span class="desc">— Nhiệm vụ 2: Đặc tả RESTful API IAM Portal (6 phần)</span>
+                    </li>
+                    <li style="margin-top: 6px;">
+                        <a href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-07/README.md"
+                            target="_blank">README.md</a>
+                        <span class="desc">— Tổng quan &amp; hướng dẫn cấu trúc bài tập</span>
+                    </li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Hà Tuấn Dũng — Học phần IT4409 (Lập trình Web) | HUST</p>
+    </footer>
+
+</body>
+
+</html>
