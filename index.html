@@ -201,15 +201,42 @@
         }
 
         summary.week-summary::before,
-        summary.repo-meta-summary::before {
+        summary.repo-meta-summary::before,
+        summary.exercise-summary::before {
             content: "[+]";
             font-weight: var(--font-bold);
             color: var(--color-primary-dark);
         }
 
         details.week-details[open] > summary.week-summary::before,
-        details.repo-meta[open] > summary.repo-meta-summary::before {
+        details.repo-meta[open] > summary.repo-meta-summary::before,
+        details.exercise-details[open] > summary.exercise-summary::before {
             content: "[-]";
+        }
+
+        summary.exercise-summary {
+            list-style: none;
+            cursor: pointer;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 8px;
+            padding: 4px 6px;
+            border-radius: var(--radius-sm);
+            user-select: none;
+        }
+
+        summary.exercise-summary::-webkit-details-marker {
+            display: none;
+        }
+
+        summary.exercise-summary:hover {
+            background: var(--color-surface-hover);
+        }
+
+        summary.exercise-summary:focus-visible {
+            outline: 2px solid var(--color-primary);
+            outline-offset: 2px;
         }
 
         details.week-details[open] > summary.week-summary {
@@ -331,6 +358,12 @@
             margin-top: 8px;
         }
 
+        @media (hover: none) and (pointer: coarse) {
+            .filter-hint {
+                display: none;
+            }
+        }
+
         @media (max-width: 640px) {
             body {
                 padding: 18px 12px;
@@ -346,7 +379,8 @@
             }
 
             .filter-bar .search-input,
-            .filter-bar .btn {
+            .filter-bar .btn,
+            #clear-filter-btn {
                 min-height: 44px;
                 width: 100%;
             }
@@ -441,17 +475,13 @@
 
             <div id="filter-status" class="filter-status" aria-live="polite" aria-atomic="true">Đang mở 1/5 tuần — Nhấn [+] ở từng tuần để xem chi tiết.</div>
 
-            <aside class="portal-note" aria-label="Ghi chú cấu trúc thư mục">
-                <strong>Ghi chú cấu trúc:</strong> Học phần không có bài nộp riêng cho <code>assignment-05</code> (danh sách tuần đi từ <code>06</code> xuống <code>04</code>); thư mục legacy <code>week-01/</code> và các tệp chuyển hướng ở gốc (<code>register.html</code>, <code>about.html</code>, <code>news.html</code>...) được giữ để bảo đảm tương thích liên kết cũ trỏ về <code>assignment-02/</code>.
-            </aside>
-
             <div id="filter-empty" class="filter-empty">
                 <span id="filter-empty-text">Không tìm thấy mục nào phù hợp.</span>
                 <button type="button" id="clear-filter-btn" class="btn btn-secondary btn-sm">[X] Xóa lọc</button>
             </div>
 
             <ul class="tree tree-root" id="repo-tree">
-                <li data-search="WEB-Asignment">
+                <li>
                     <span class="folder">WEB-Asignment/</span>
                     <ul>
                         <!-- ASSIGNMENT 7 (MỚI NHẤT - MỞ MẶC ĐỊNH) -->
@@ -557,9 +587,10 @@
                                     </li>
                                     <!-- BÀI TẬP 1 -->
                                     <li class="exercise-item" data-search="assignment-04 bai-tap-1 Phieu bao gia Phieu xac nhan don in 12/12 Dat">
-                                        <span class="folder">bai-tap-1/</span>
-                                        <span class="desc">Phiếu báo giá &amp; Phiếu xác nhận đơn in (12/12 Đạt)</span>
-                                        <ul>
+                                        <details class="exercise-details">
+                                            <summary class="exercise-summary"><span class="folder">bai-tap-1/</span>
+                                        <span class="desc">Phiếu báo giá &amp; Phiếu xác nhận đơn in (12/12 Đạt)</span></summary>
+                                            <ul>
                                             <li class="tree-leaf" data-search="assignment-04 bai-tap-1/index.html Bai A Phieu bao gia in thiep demo">
                                                 <a class="leaf-link" href="./assignment-04/bai-tap-1/index.html">Bài A: Phiếu báo giá in thiệp</a>
                                                 <span class="leaf-meta">
@@ -625,12 +656,14 @@
                                                 </span>
                                             </li>
                                         </ul>
+                                        </details>
                                     </li>
                                     <!-- BÀI TẬP 2 -->
                                     <li class="exercise-item" data-search="assignment-04 bai-tap-2 Tin tuc JSON Gio hang OOP 20/20 Dat">
-                                        <span class="folder">bai-tap-2/</span>
-                                        <span class="desc">Tin tức JSON &amp; Giỏ hàng OOP (20/20 Đạt)</span>
-                                        <ul>
+                                        <details class="exercise-details">
+                                            <summary class="exercise-summary"><span class="folder">bai-tap-2/</span>
+                                        <span class="desc">Tin tức JSON &amp; Giỏ hàng OOP (20/20 Đạt)</span></summary>
+                                            <ul>
                                             <li class="tree-leaf" data-search="assignment-04 bai-tap-2/news.html Bai A Tin tuc JSON thong ke tags demo">
                                                 <a class="leaf-link" href="./assignment-04/bai-tap-2/news.html">Bài A: Tin tức JSON &amp; thống kê tags</a>
                                                 <span class="leaf-meta">
@@ -684,12 +717,14 @@
                                                 </span>
                                             </li>
                                         </ul>
+                                        </details>
                                     </li>
                                     <!-- BÀI TẬP 3 -->
                                     <li class="exercise-item" data-search="assignment-04 bai-tap-3 Gallery tuong tac Dang tin nhanh 18/18 Dat">
-                                        <span class="folder">bai-tap-3/</span>
-                                        <span class="desc">Gallery tương tác &amp; Đăng tin nhanh (18/18 Đạt)</span>
-                                        <ul>
+                                        <details class="exercise-details">
+                                            <summary class="exercise-summary"><span class="folder">bai-tap-3/</span>
+                                        <span class="desc">Gallery tương tác &amp; Đăng tin nhanh (18/18 Đạt)</span></summary>
+                                            <ul>
                                             <li class="tree-leaf" data-search="assignment-04 bai-tap-3/index.html Bai A Thu vien anh tuong tac Gallery demo">
                                                 <a class="leaf-link" href="./assignment-04/bai-tap-3/index.html">Bài A: Thư viện ảnh tương tác Gallery</a>
                                                 <span class="leaf-meta">
@@ -743,6 +778,7 @@
                                                 </span>
                                             </li>
                                         </ul>
+                                        </details>
                                     </li>
                                     <li class="tree-leaf" data-search="assignment-04 BAO-CAO-NOP-BAI.md Bao cao nop bai Assignment 04">
                                         <a class="leaf-link" href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-04/BAO-CAO-NOP-BAI.md" target="_blank" rel="noopener noreferrer">Báo cáo nộp bài Assignment 04<span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a>
@@ -778,9 +814,10 @@
                                     </li>
                                     <!-- BÀI TẬP 1 -->
                                     <li class="exercise-item" data-search="assignment-03 bai-tap-1 Tu sua loi CSS khong dung AI">
-                                        <span class="folder">bai-tap-1/</span>
-                                        <span class="desc">Tự sửa lỗi CSS (không dùng AI)</span>
-                                        <ul>
+                                        <details class="exercise-details">
+                                            <summary class="exercise-summary"><span class="folder">bai-tap-1/</span>
+                                        <span class="desc">Tự sửa lỗi CSS (không dùng AI)</span></summary>
+                                            <ul>
                                             <li class="tree-leaf" data-search="assignment-03 bai-tap-1/trang.html Trang web chay voi CSS da sua demo">
                                                 <a class="leaf-link" href="./assignment-03/bai-tap-1/trang.html">Trang web chạy với CSS đã sửa</a>
                                                 <span class="leaf-meta">
@@ -815,12 +852,14 @@
                                                 </span>
                                             </li>
                                         </ul>
+                                        </details>
                                     </li>
                                     <!-- BÀI TẬP 2 -->
                                     <li class="exercise-item" data-search="assignment-03 bai-tap-2 Sua loi CSS dung Prompt GenAI">
-                                        <span class="folder">bai-tap-2/</span>
-                                        <span class="desc">Sửa lỗi CSS dùng Prompt GenAI</span>
-                                        <ul>
+                                        <details class="exercise-details">
+                                            <summary class="exercise-summary"><span class="folder">bai-tap-2/</span>
+                                        <span class="desc">Sửa lỗi CSS dùng Prompt GenAI</span></summary>
+                                            <ul>
                                             <li class="tree-leaf" data-search="assignment-03 bai-tap-2/index.html Trang web chay voi CSS da sua demo">
                                                 <a class="leaf-link" href="./assignment-03/bai-tap-2/index.html">Trang web chạy với CSS đã sửa (GenAI)</a>
                                                 <span class="leaf-meta">
@@ -855,12 +894,14 @@
                                                 </span>
                                             </li>
                                         </ul>
+                                        </details>
                                     </li>
                                     <!-- BÀI TẬP 3 -->
                                     <li class="exercise-item" data-search="assignment-03 bai-tap-3 Responsive Web Design Demo">
-                                        <span class="folder">bai-tap-3/</span>
-                                        <span class="desc">Responsive Web Design Demo</span>
-                                        <ul>
+                                        <details class="exercise-details">
+                                            <summary class="exercise-summary"><span class="folder">bai-tap-3/</span>
+                                        <span class="desc">Responsive Web Design Demo</span></summary>
+                                            <ul>
                                             <li class="tree-leaf" data-search="assignment-03 bai-tap-3/responsive-Bai tap 3.html Demo Flexbox 3 cot 2 cot 1 cot">
                                                 <a class="leaf-link" href="./assignment-03/bai-tap-3/responsive-Bai%20tap%203.html">Demo Flexbox 3 cột / 2 cột / 1 cột</a>
                                                 <span class="leaf-meta">
@@ -876,12 +917,14 @@
                                                 </span>
                                             </li>
                                         </ul>
+                                        </details>
                                     </li>
                                     <!-- BÀI TẬP 4 -->
                                     <li class="exercise-item" data-search="assignment-03 bai-tap-4 CSS Responsive IDE Dark Theme">
-                                        <span class="folder">bai-tap-4/</span>
-                                        <span class="desc">CSS Responsive (IDE Dark Theme)</span>
-                                        <ul>
+                                        <details class="exercise-details">
+                                            <summary class="exercise-summary"><span class="folder">bai-tap-4/</span>
+                                        <span class="desc">CSS Responsive (IDE Dark Theme)</span></summary>
+                                            <ul>
                                             <li class="tree-leaf" data-search="assignment-03 bai-tap-4/index.html Trang hien thi giao dien Dark IDE demo">
                                                 <a class="leaf-link" href="./assignment-03/bai-tap-4/index.html">Trang hiển thị giao diện Dark IDE</a>
                                                 <span class="leaf-meta">
@@ -903,6 +946,7 @@
                                                 </span>
                                             </li>
                                         </ul>
+                                        </details>
                                     </li>
                                     <li class="tree-leaf" data-search="assignment-03 README.md Bao cao tong ket Assignment 03">
                                         <a class="leaf-link" href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-03/README.md" target="_blank" rel="noopener noreferrer">Báo cáo tổng kết Assignment 03<span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a>
@@ -1004,6 +1048,9 @@
                     <span>Tài liệu &amp; Hạ tầng Repo</span>
                     <span class="week-scale">1 thư mục dùng chung + 3 tài liệu quy chuẩn</span>
                 </summary>
+                <aside class="portal-note" aria-label="Ghi chú cấu trúc thư mục">
+                    <strong>Ghi chú cấu trúc:</strong> Học phần không có bài nộp riêng cho <code>assignment-05</code> (danh sách tuần đi từ <code>06</code> xuống <code>04</code>); thư mục legacy <code>week-01/</code> và các tệp chuyển hướng ở gốc (<code>register.html</code>, <code>about.html</code>, <code>news.html</code>...) được giữ để bảo đảm tương thích liên kết cũ trỏ về <code>assignment-02/</code>.
+                </aside>
                 <ul class="tree tree-meta">
                     <li class="tree-leaf" data-search="shared/css/design-tokens.css Bien CSS root utility classes dung chung">
                         <a class="leaf-link" href="https://github.com/Dngk1105/WEB-Asignment/blob/main/shared/css/design-tokens.css" target="_blank" rel="noopener noreferrer">Biến CSS (:root) &amp; utility classes dùng chung<span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a>
@@ -1089,7 +1136,6 @@
                 if (visibleWeeks.length === 0) {
                     toggleAllBtn.disabled = true;
                     toggleAllBtn.textContent = '[+] Mở tất cả';
-                    toggleAllBtn.setAttribute('aria-pressed', 'false');
                     return;
                 }
 
@@ -1101,7 +1147,6 @@
                 const allOpen = openCount === totalCount;
 
                 toggleAllBtn.textContent = allOpen ? '[-] Thu gọn tất cả' : '[+] Mở tất cả';
-                toggleAllBtn.setAttribute('aria-pressed', allOpen ? 'true' : 'false');
 
                 if (!hasQuery) {
                     if (allOpen) {
@@ -1120,6 +1165,9 @@
                 });
                 weekDetails.forEach(function (d) {
                     d.open = d.id === 'week-07';
+                });
+                treeRoot.querySelectorAll('details.exercise-details').forEach(function (d) {
+                    d.open = false;
                 });
                 if (repoMeta) {
                     repoMeta.classList.remove('is-hidden');
@@ -1242,7 +1290,7 @@
                 if (totalMatches === 0) {
                     filterEmptyText.textContent = 'Không tìm thấy mục nào khớp với "' + rawQuery + '".';
                     filterEmpty.classList.add('is-visible');
-                    setLiveStatus('0 kết quả khớp với "' + rawQuery + '".', false);
+                    setLiveStatus('0 kết quả khớp với "' + rawQuery + '".', true);
                 } else {
                     filterEmpty.classList.remove('is-visible');
                     setLiveStatus('Tìm thấy ' + totalMatches + ' liên kết/mục phù hợp với "' + rawQuery + '".', false);
