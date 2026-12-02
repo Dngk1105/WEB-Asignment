@@ -8,113 +8,64 @@
     <link rel="stylesheet" href="../shared/css/design-tokens.css">
     <style>
         body {
-            font-family: 'CaskaydiaCove Nerd Font Mono', monospace;
-            background-color: #f8fafc;
-            color: #1e293b;
-            padding: 30px 20px;
             max-width: 900px;
             margin: 0 auto;
-            line-height: 1.6;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
         }
 
         header {
-            border-bottom: 2px solid #e2e8f0;
+            border-bottom: 2px solid var(--color-border-subtle);
             padding-bottom: 16px;
             margin-bottom: 24px;
         }
 
-        .back-link {
-            font-size: 14px;
-            display: inline-block;
-            margin-bottom: 10px;
-        }
-
-        h1 {
-            font-size: 24px;
-            color: #0f172a;
-            margin-bottom: 8px;
-        }
-
         .info {
-            color: #475569;
-            font-size: 15px;
-        }
-
-        .info span {
-            margin-right: 18px;
-        }
-
-        .tree-container {
-            background: #ffffff;
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            padding: 24px 28px;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-        }
-
-        .tree-title {
-            font-weight: 700;
-            font-size: 17px;
-            color: #0f172a;
-            margin-bottom: 16px;
+            color: var(--color-text-muted);
+            font-size: var(--text-md);
             display: flex;
-            align-items: center;
-            gap: 8px;
+            flex-wrap: wrap;
+            gap: 16px;
         }
 
-        ul.tree {
-            list-style: none;
-            padding-left: 20px;
-            font-family: 'CaskaydiaCove Nerd Font Mono', "Consolas", "Monaco", "Courier New", monospace;
-            font-size: 14px;
+        .ext-cue {
+            font-size: 12px;
+            color: var(--color-text-muted);
+            font-weight: var(--font-normal);
         }
 
-        ul.tree ul {
-            list-style: none;
-            padding-left: 26px;
-            border-left: 1px dashed #94a3b8;
-            margin: 4px 0 8px 10px;
+        .badge {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: var(--font-semibold);
+            padding: 1px 6px;
+            border-radius: var(--radius-xs);
+            border: 1px solid var(--color-border);
+            line-height: 1.4;
+            vertical-align: middle;
+            margin-left: 6px;
         }
 
-        ul.tree li {
-            margin: 6px 0;
-            position: relative;
+        .badge-doc {
+            background: var(--color-surface);
+            color: var(--color-text-muted);
+            border-color: var(--color-border);
         }
 
-        ul.tree li::before {
-            content: "";
-            position: absolute;
-            top: 11px;
-            left: -16px;
-            width: 12px;
-            height: 1px;
-            border-top: 1px dashed #94a3b8;
-        }
-
-        ul.tree>li::before {
-            display: none;
-        }
-
-        .folder {
-            font-weight: 700;
-            color: #1e40af;
-        }
-
-        a {
-            color: #2563eb;
-            text-decoration: none;
-        }
-
-        a:hover {
-            text-decoration: underline;
-            color: #1d4ed8;
-        }
-
-        footer {
-            margin-top: 30px;
-            text-align: center;
-            font-size: 13px;
-            color: #94a3b8;
+        .badge-code {
+            background: var(--color-surface-hover);
+            color: var(--color-text-body);
+            border-color: var(--color-border);
         }
     </style>
 </head>
@@ -127,7 +78,7 @@
         <div class="info">
             <span><strong>Hà Tuấn Dũng - 20235299</strong></span>
             <span><strong>GitHub:</strong> <a href="https://github.com/Dngk1105/WEB-Asignment/tree/main/assignment-04"
-                    target="_blank">Dngk1105/WEB-Asignment/assignment-04</a></span>
+                    target="_blank" rel="noopener noreferrer">Dngk1105/WEB-Asignment/assignment-04 <span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a></span>
         </div>
     </header>
 
@@ -156,10 +107,10 @@
                             <li>
                                 <span class="folder">js/</span>
                                 <ul>
-                                    <li><a href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-04/bai-tap-1/js/bai-a-bao-gia.js" target="_blank">bai-a-bao-gia.js</a></li>
-                                    <li><a href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-04/bai-tap-1/js/bai-b-phieu-in.js" target="_blank">bai-b-phieu-in.js</a></li>
-                                    <li><a href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-04/bai-tap-1/js/ho-tro.js" target="_blank">ho-tro.js</a></li>
-                                    <li><a href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-04/bai-tap-1/js/kiem-tra.js" target="_blank">kiem-tra.js</a></li>
+                                    <li><a href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-04/bai-tap-1/js/bai-a-bao-gia.js" target="_blank" rel="noopener noreferrer">bai-a-bao-gia.js <span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a> <span class="badge badge-code">[CODE]</span></li>
+                                    <li><a href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-04/bai-tap-1/js/bai-b-phieu-in.js" target="_blank" rel="noopener noreferrer">bai-b-phieu-in.js <span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a> <span class="badge badge-code">[CODE]</span></li>
+                                    <li><a href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-04/bai-tap-1/js/ho-tro.js" target="_blank" rel="noopener noreferrer">ho-tro.js <span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a> <span class="badge badge-code">[CODE]</span></li>
+                                    <li><a href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-04/bai-tap-1/js/kiem-tra.js" target="_blank" rel="noopener noreferrer">kiem-tra.js <span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a> <span class="badge badge-code">[CODE]</span></li>
                                 </ul>
                             </li>
                         </ul>
@@ -176,8 +127,8 @@
                             <li>
                                 <span class="folder">js/</span>
                                 <ul>
-                                    <li><a href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-04/bai-tap-2/js/bai-a-tin-tuc.js" target="_blank">bai-a-tin-tuc.js</a></li>
-                                    <li><a href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-04/bai-tap-2/js/bai-b-gio-hang.js" target="_blank">bai-b-gio-hang.js</a></li>
+                                    <li><a href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-04/bai-tap-2/js/bai-a-tin-tuc.js" target="_blank" rel="noopener noreferrer">bai-a-tin-tuc.js <span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a> <span class="badge badge-code">[CODE]</span></li>
+                                    <li><a href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-04/bai-tap-2/js/bai-b-gio-hang.js" target="_blank" rel="noopener noreferrer">bai-b-gio-hang.js <span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a> <span class="badge badge-code">[CODE]</span></li>
                                 </ul>
                             </li>
                         </ul>
@@ -194,8 +145,8 @@
                             <li>
                                 <span class="folder">js/</span>
                                 <ul>
-                                    <li><a href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-04/bai-tap-3/js/bai-a-gallery.js" target="_blank">bai-a-gallery.js</a></li>
-                                    <li><a href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-04/bai-tap-3/js/bai-b-tin-nhanh.js" target="_blank">bai-b-tin-nhanh.js</a></li>
+                                    <li><a href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-04/bai-tap-3/js/bai-a-gallery.js" target="_blank" rel="noopener noreferrer">bai-a-gallery.js <span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a> <span class="badge badge-code">[CODE]</span></li>
+                                    <li><a href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-04/bai-tap-3/js/bai-b-tin-nhanh.js" target="_blank" rel="noopener noreferrer">bai-b-tin-nhanh.js <span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a> <span class="badge badge-code">[CODE]</span></li>
                                 </ul>
                             </li>
                         </ul>
@@ -204,7 +155,7 @@
                     <!-- README -->
                     <li style="margin-top: 14px;">
                         <a href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-04/README.md"
-                            target="_blank">README.md</a>
+                            target="_blank" rel="noopener noreferrer">README.md <span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a> <span class="badge badge-doc">[DOC]</span>
                     </li>
                 </ul>
             </li>
