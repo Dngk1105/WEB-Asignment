@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="./shared/css/design-tokens.css">
     <style>
         body {
-            max-width: 900px;
+            max-width: 920px;
             margin: 0 auto;
         }
 
@@ -51,7 +51,9 @@
             text-wrap: pretty;
         }
 
-        .portal-subtitle code {
+        .portal-subtitle code,
+        .portal-note code,
+        .filter-hint code {
             font-family: inherit;
             color: var(--color-primary-dark);
             background: var(--color-primary-light);
@@ -76,45 +78,8 @@
             margin-bottom: 0;
         }
 
-        .quick-jump {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 8px;
-            padding-bottom: 14px;
-            margin-bottom: 14px;
-            border-bottom: 1px solid var(--color-border-subtle);
-        }
-
-        .quick-jump-label {
-            font-size: var(--text-sm);
-            font-weight: var(--font-bold);
-            color: var(--color-text-muted);
-        }
-
-        .jump-link {
-            display: inline-flex;
-            align-items: center;
-            min-height: 32px;
-            padding: 4px 10px;
-            font-size: var(--text-sm);
-            font-weight: var(--font-semibold);
-            color: var(--color-primary-dark);
-            background: var(--color-surface-alt);
-            border: 1px solid var(--color-border);
-            border-radius: var(--radius-sm);
-        }
-
-        .jump-link:hover {
-            background: var(--color-primary-light);
-            border-color: var(--color-primary);
-            color: var(--color-primary-hover);
-            text-decoration: none;
-        }
-
-        .jump-link-latest {
-            background: var(--color-primary-light);
-            border-color: var(--color-primary-border);
+        .primary-demo-cta {
+            min-height: 36px;
         }
 
         .filter-bar {
@@ -122,7 +87,7 @@
             flex-wrap: wrap;
             align-items: center;
             gap: 8px;
-            margin-bottom: 10px;
+            margin-bottom: 6px;
         }
 
         .filter-bar .search-input {
@@ -134,16 +99,36 @@
             min-height: 40px;
         }
 
+        .filter-hint {
+            font-size: var(--text-sm);
+            color: var(--color-text-muted);
+            margin-bottom: 6px;
+        }
+
         .filter-status {
             font-size: var(--text-sm);
             color: var(--color-text-muted);
-            margin-bottom: 14px;
+            margin-bottom: 12px;
             min-height: 20px;
+        }
+
+        .portal-note {
+            margin: 0 0 14px;
+            padding: 0 0 12px;
+            border-bottom: 1px dashed var(--color-border-subtle);
+            max-width: 72ch;
+            font-size: var(--text-sm);
+            color: var(--color-text-muted);
+            text-wrap: pretty;
+        }
+
+        .portal-note strong {
+            color: var(--color-text-main);
         }
 
         .filter-empty {
             display: none;
-            padding: 16px;
+            padding: 14px 16px;
             margin: 12px 0;
             border: 1px dashed var(--color-border);
             border-radius: var(--radius-sm);
@@ -163,8 +148,12 @@
             padding-left: 0;
         }
 
+        ul.tree li {
+            overflow-wrap: anywhere;
+        }
+
         ul.tree li.week-item {
-            margin-top: 12px;
+            margin-top: 10px;
         }
 
         ul.tree li.week-item::before {
@@ -175,44 +164,51 @@
             margin-top: 10px;
         }
 
-        ul.tree li.section-gap {
-            margin-top: 14px;
+        ul.tree li.is-hidden,
+        .repo-meta.is-hidden {
+            display: none;
         }
 
-        summary.week-summary {
+        summary.week-summary,
+        summary.repo-meta-summary {
             list-style: none;
             cursor: pointer;
             display: flex;
             flex-wrap: wrap;
             align-items: center;
-            gap: 8px;
-            padding: 6px 4px;
+            gap: 6px 10px;
+            padding: 7px 6px;
             border-bottom: 1px solid var(--color-border-subtle);
             color: var(--color-text-main);
             transition: var(--transition-fast);
         }
 
-        summary.week-summary::-webkit-details-marker {
+        summary.week-summary::-webkit-details-marker,
+        summary.repo-meta-summary::-webkit-details-marker {
             display: none;
         }
 
-        summary.week-summary:hover {
+        summary.week-summary:hover,
+        summary.repo-meta-summary:hover {
             background: var(--color-surface-hover);
             border-bottom-color: var(--color-border);
         }
 
-        summary.week-summary:focus-visible {
+        summary.week-summary:focus-visible,
+        summary.repo-meta-summary:focus-visible {
             outline: 2px solid var(--color-primary);
             outline-offset: 2px;
         }
 
-        summary.week-summary::before {
+        summary.week-summary::before,
+        summary.repo-meta-summary::before {
             content: "[+]";
             font-weight: var(--font-bold);
             color: var(--color-primary-dark);
         }
 
-        details.week-details[open] > summary.week-summary::before {
+        details.week-details[open] > summary.week-summary::before,
+        details.repo-meta[open] > summary.repo-meta-summary::before {
             content: "[-]";
         }
 
@@ -222,19 +218,32 @@
         }
 
         .week-topic {
+            color: var(--color-text-body);
+            font-size: var(--text-sm);
+            font-weight: var(--font-medium);
+        }
+
+        .week-scale {
             color: var(--color-text-muted);
             font-size: var(--text-sm);
         }
 
+        .week-note {
+            color: var(--color-warning);
+            font-size: var(--text-sm);
+            font-weight: var(--font-medium);
+        }
+
         .badge {
             display: inline-block;
-            font-size: var(--text-xs);
+            font-size: 12px;
             font-weight: var(--font-semibold);
             padding: 1px 6px;
             border-radius: var(--radius-xs);
             border: 1px solid var(--color-border);
             line-height: 1.4;
             vertical-align: middle;
+            white-space: nowrap;
         }
 
         .badge-latest {
@@ -255,22 +264,42 @@
             border-color: var(--color-success-border);
         }
 
-        .badge-code {
-            background: var(--color-surface-hover);
-            color: var(--color-text-body);
-            border-color: var(--color-border);
-        }
-
         .badge-old {
             background: var(--color-warning-light);
             color: var(--color-warning);
             border-color: var(--color-warning-border);
         }
 
-        .badge-doc {
-            background: var(--color-surface);
+        .tree-leaf {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 4px 8px;
+            margin: 6px 0;
+        }
+
+        .leaf-link {
+            font-weight: var(--font-semibold);
+        }
+
+        .leaf-meta {
+            display: inline-flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .file-path {
             color: var(--color-text-muted);
-            border-color: var(--color-border);
+            font-size: var(--text-sm);
+        }
+
+        .ext-cue {
+            font-size: 12px;
+            color: var(--color-text-muted);
+            font-weight: var(--font-normal);
+            margin-left: 4px;
+            white-space: nowrap;
         }
 
         .desc {
@@ -278,31 +307,28 @@
             font-size: var(--text-sm);
         }
 
-        .ext-cue {
-            font-size: var(--text-xs);
-            color: var(--color-text-muted);
-            font-weight: var(--font-normal);
-        }
-
-        ul.tree li {
-            overflow-wrap: anywhere;
-        }
-
-        ul.tree li.is-hidden {
-            display: none;
-        }
-
-        .portal-note {
+        .repo-meta {
             margin-top: 20px;
-            padding-top: 14px;
+            padding-top: 12px;
             border-top: 1px dashed var(--color-border);
-            font-size: var(--text-sm);
-            color: var(--color-text-muted);
-            text-wrap: pretty;
         }
 
-        .portal-note strong {
+        .repo-meta-summary {
+            font-size: var(--text-sm);
+            font-weight: var(--font-semibold);
+            color: var(--color-text-muted);
+            border-bottom-color: transparent;
+        }
+
+        .repo-meta[open] > .repo-meta-summary {
+            background: var(--color-surface-alt);
+            border-bottom: 1px solid var(--color-border-subtle);
             color: var(--color-text-main);
+        }
+
+        ul.tree.tree-meta {
+            padding-left: 20px;
+            margin-top: 8px;
         }
 
         @media (max-width: 640px) {
@@ -314,9 +340,9 @@
                 padding: 16px 14px;
             }
 
-            .jump-link {
+            .primary-demo-cta {
+                width: 100%;
                 min-height: 44px;
-                padding: 8px 12px;
             }
 
             .filter-bar .search-input,
@@ -325,42 +351,60 @@
                 width: 100%;
             }
 
-            summary.week-summary {
+            summary.week-summary,
+            summary.repo-meta-summary {
                 min-height: 44px;
-                padding: 10px 10px;
+                padding: 8px 6px;
             }
 
             ul.tree ul {
-                padding-left: 16px;
+                padding-left: 14px;
                 margin-left: 4px;
             }
 
             ul.tree li {
-                margin: 8px 0;
-            }
-
-            ul.tree li::before {
-                top: 22px;
-                left: -12px;
-                width: 8px;
+                margin: 6px 0;
             }
 
             ul.tree li.week-item::before {
                 top: 22px;
+                left: -10px;
+                width: 7px;
             }
 
-            ul.tree li:has(> .folder)::before {
+            ul.tree li.exercise-item::before {
                 top: 11px;
+                left: -10px;
+                width: 7px;
             }
 
-            ul.tree a {
-                display: inline-flex;
-                flex-wrap: wrap;
-                align-items: center;
-                vertical-align: middle;
+            ul.tree li.tree-leaf::before {
+                display: none;
+            }
+
+            .tree-leaf {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 2px;
+                padding: 4px 0 8px;
+                margin: 2px 0;
+                border-bottom: 1px dashed var(--color-border-subtle);
+            }
+
+            ul.tree li.tree-leaf:last-child {
+                border-bottom: none;
+                padding-bottom: 2px;
+            }
+
+            .leaf-link {
+                display: block;
                 min-height: 44px;
-                padding: 6px 2px;
-                gap: 4px;
+                padding: 10px 0 4px;
+                line-height: 1.45;
+            }
+
+            .leaf-meta {
+                gap: 6px;
             }
         }
     </style>
@@ -370,13 +414,13 @@
     <a href="#main-content" class="skip-link">Chuyển đến nội dung chính</a>
 
     <header class="page-header">
-        <h1>20261 - IT4409 - CN Web và DV trực tuyến</h1>
+        <h1>IT4409 — Công nghệ Web và Dịch vụ trực tuyến (20261)</h1>
         <p class="portal-subtitle">
             Cổng bài tập thực hành theo tuần — mỗi thư mục <code>assignment-XX/</code> là một module chạy độc lập, tự chứa đầy đủ mã nguồn và tài&nbsp;nguyên riêng.
         </p>
         <div class="header-info">
             <span><strong>Hà Tuấn Dũng - 20235299</strong></span>
-            <span><strong>GitHub:</strong> <a href="https://github.com/Dngk1105/WEB-Asignment" target="_blank" rel="noopener noreferrer">Dngk1105/WEB-Asignment <span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a></span>
+            <span><strong>GitHub:</strong> <a href="https://github.com/Dngk1105/WEB-Asignment" target="_blank" rel="noopener noreferrer">Dngk1105/WEB-Asignment<span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a></span>
         </div>
     </header>
 
@@ -384,16 +428,8 @@
         <section class="tree-container" aria-labelledby="tree-heading">
             <div class="tree-header">
                 <h2 id="tree-heading" class="tree-title">Cấu trúc bài tập theo tuần</h2>
+                <a href="./assignment-07/bai-tap-1/index.html" class="btn btn-primary btn-sm primary-demo-cta">Mở Demo mới nhất (Tuần 07) -&gt;</a>
             </div>
-
-            <nav class="quick-jump" aria-label="Điều hướng nhanh theo tuần">
-                <span class="quick-jump-label">Nhảy nhanh:</span>
-                <a href="#week-07" class="jump-link jump-link-latest" data-week-jump="week-07">[07] Mới nhất</a>
-                <a href="#week-06" class="jump-link" data-week-jump="week-06">[06] React CRUD</a>
-                <a href="#week-04" class="jump-link" data-week-jump="week-04">[04] JavaScript</a>
-                <a href="#week-03" class="jump-link" data-week-jump="week-03">[03] CSS Layout</a>
-                <a href="#week-02" class="jump-link" data-week-jump="week-02">[02] HTML5 Demo</a>
-            </nav>
 
             <div class="filter-bar">
                 <label for="tree-filter" class="sr-only">Lọc nhanh theo tuần, tên tệp hoặc chủ đề</label>
@@ -401,55 +437,64 @@
                 <button type="button" id="toggle-all-btn" class="btn btn-secondary btn-sm">[+] Mở tất cả</button>
             </div>
 
-            <div id="filter-status" class="filter-status" aria-live="polite">Đang mở mặc định tuần mới nhất (assignment-07). Nhấn [+] ở từng tuần để xem chi tiết các tuần trước.</div>
+            <div class="filter-hint" aria-hidden="true">Phím tắt: <code>/</code> vào ô lọc &middot; <code>Esc</code> xóa lọc</div>
 
-            <div id="filter-empty" class="filter-empty" role="status">
+            <div id="filter-status" class="filter-status" aria-live="polite" aria-atomic="true">Đang mở 1/5 tuần — Nhấn [+] ở từng tuần để xem chi tiết.</div>
+
+            <aside class="portal-note" aria-label="Ghi chú cấu trúc thư mục">
+                <strong>Ghi chú cấu trúc:</strong> Học phần không có bài nộp riêng cho <code>assignment-05</code> (danh sách tuần đi từ <code>06</code> xuống <code>04</code>); thư mục legacy <code>week-01/</code> và các tệp chuyển hướng ở gốc (<code>register.html</code>, <code>about.html</code>, <code>news.html</code>...) được giữ để bảo đảm tương thích liên kết cũ trỏ về <code>assignment-02/</code>.
+            </aside>
+
+            <div id="filter-empty" class="filter-empty">
                 <span id="filter-empty-text">Không tìm thấy mục nào phù hợp.</span>
                 <button type="button" id="clear-filter-btn" class="btn btn-secondary btn-sm">[X] Xóa lọc</button>
             </div>
 
             <ul class="tree tree-root" id="repo-tree">
-                <li>
+                <li data-search="WEB-Asignment">
                     <span class="folder">WEB-Asignment/</span>
                     <ul>
                         <!-- ASSIGNMENT 7 (MỚI NHẤT - MỞ MẶC ĐỊNH) -->
                         <li class="week-item">
-                            <details class="week-details" id="week-07" open>
+                            <details class="week-details" id="week-07" open data-search="assignment-07 week-07 tuan 07 Web API Phan quyen RBAC 1 Demo 1 Hub 3 Bao cao moi nhat">
                                 <summary class="week-summary">
                                     <span class="folder">assignment-07/</span>
                                     <span class="badge badge-latest">[MỚI NHẤT]</span>
                                     <span class="week-topic">Web API &amp; Phân quyền RBAC</span>
+                                    <span class="week-scale">1 Demo + 1 Hub + 3 Báo cáo</span>
                                 </summary>
                                 <ul>
-                                    <li>
-                                        <a href="./assignment-07/index.html">index.html</a>
-                                        <span class="badge badge-hub">[HUB]</span>
-                                        <span class="desc">Trang điều hướng Assignment 07</span>
+                                    <li class="tree-leaf" data-search="assignment-07 bai-tap-1/index.html Tra cuu truc quan Review Dac ta API RBAC demo">
+                                        <a class="leaf-link" href="./assignment-07/bai-tap-1/index.html">Tra cứu trực quan Review &amp; Đặc tả API RBAC</a>
+                                        <span class="leaf-meta">
+                                            <span class="badge badge-demo">[DEMO]</span>
+                                            <span class="file-path">bai-tap-1/index.html</span>
+                                        </span>
                                     </li>
-                                    <li class="exercise-item">
-                                        <span class="folder">bai-tap-1/</span>
-                                        <ul>
-                                            <li>
-                                                <a href="./assignment-07/bai-tap-1/index.html">index.html</a>
-                                                <span class="badge badge-demo">[DEMO]</span>
-                                                <span class="desc">Tra cứu trực quan Review &amp; Đặc tả API RBAC</span>
-                                            </li>
-                                        </ul>
+                                    <li class="tree-leaf" data-search="assignment-07 index.html Trang dieu huong Assignment 07 hub">
+                                        <a class="leaf-link" href="./assignment-07/index.html">Trang điều hướng Assignment 07</a>
+                                        <span class="leaf-meta">
+                                            <span class="badge badge-hub">[HUB]</span>
+                                            <span class="file-path">index.html</span>
+                                        </span>
                                     </li>
-                                    <li>
-                                        <a href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-07/nhiem-vu-1-review-api.md" target="_blank" rel="noopener noreferrer">nhiem-vu-1-review-api.md <span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a>
-                                        <span class="badge badge-doc">[DOC]</span>
-                                        <span class="desc">Nhiệm vụ 1: Review 26 lỗi thiết kế API Nhóm 07</span>
+                                    <li class="tree-leaf" data-search="assignment-07 nhiem-vu-1-review-api.md Nhiem vu 1 Review 26 loi thiet ke API Nhom 07">
+                                        <a class="leaf-link" href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-07/nhiem-vu-1-review-api.md" target="_blank" rel="noopener noreferrer">Nhiệm vụ 1: Review 26 lỗi thiết kế API Nhóm 07<span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a>
+                                        <span class="leaf-meta">
+                                            <span class="file-path">nhiem-vu-1-review-api.md</span>
+                                        </span>
                                     </li>
-                                    <li>
-                                        <a href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-07/nhiem-vu-2-thiet-ke-api.md" target="_blank" rel="noopener noreferrer">nhiem-vu-2-thiet-ke-api.md <span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a>
-                                        <span class="badge badge-doc">[DOC]</span>
-                                        <span class="desc">Nhiệm vụ 2: Đặc tả RESTful API IAM Portal (6 phần)</span>
+                                    <li class="tree-leaf" data-search="assignment-07 nhiem-vu-2-thiet-ke-api.md Nhiem vu 2 Dac ta RESTful API IAM Portal 6 phan">
+                                        <a class="leaf-link" href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-07/nhiem-vu-2-thiet-ke-api.md" target="_blank" rel="noopener noreferrer">Nhiệm vụ 2: Đặc tả RESTful API IAM Portal (6 phần)<span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a>
+                                        <span class="leaf-meta">
+                                            <span class="file-path">nhiem-vu-2-thiet-ke-api.md</span>
+                                        </span>
                                     </li>
-                                    <li>
-                                        <a href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-07/README.md" target="_blank" rel="noopener noreferrer">README.md <span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a>
-                                        <span class="badge badge-doc">[DOC]</span>
-                                        <span class="desc">Tổng quan &amp; hướng dẫn cấu trúc Assignment 07</span>
+                                    <li class="tree-leaf" data-search="assignment-07 README.md Tong quan huong dan cau truc Assignment 07">
+                                        <a class="leaf-link" href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-07/README.md" target="_blank" rel="noopener noreferrer">Tổng quan &amp; hướng dẫn cấu trúc Assignment 07<span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a>
+                                        <span class="leaf-meta">
+                                            <span class="file-path">README.md</span>
+                                        </span>
                                     </li>
                                 </ul>
                             </details>
@@ -457,36 +502,38 @@
 
                         <!-- ASSIGNMENT 6 -->
                         <li class="week-item">
-                            <details class="week-details" id="week-06">
+                            <details class="week-details" id="week-06" data-search="assignment-06 week-06 tuan 06 React 18 CRUD State Lifting 1 React App 2 Tai lieu">
                                 <summary class="week-summary">
                                     <span class="folder">assignment-06/</span>
                                     <span class="week-topic">React 18 CRUD &amp; State Lifting</span>
+                                    <span class="week-scale">1 React App + 2 Tài liệu</span>
                                 </summary>
                                 <ul>
-                                    <li>
-                                        <a href="./assignment-06/index.html">index.html</a>
-                                        <span class="badge badge-hub">[HUB]</span>
-                                        <span class="desc">Trang điều hướng Assignment 06</span>
+                                    <li class="tree-leaf" data-search="assignment-06 bai-tap-1/index.html Ung dung React 18 CRUD Quan ly Nguoi dung demo">
+                                        <a class="leaf-link" href="./assignment-06/bai-tap-1/index.html">Ứng dụng React 18 CRUD Quản lý Người dùng</a>
+                                        <span class="leaf-meta">
+                                            <span class="badge badge-demo">[DEMO]</span>
+                                            <span class="file-path">bai-tap-1/index.html</span>
+                                        </span>
                                     </li>
-                                    <li class="exercise-item">
-                                        <span class="folder">bai-tap-1/</span>
-                                        <ul>
-                                            <li>
-                                                <a href="./assignment-06/bai-tap-1/index.html">index.html</a>
-                                                <span class="badge badge-demo">[DEMO]</span>
-                                                <span class="desc">Ứng dụng React 18 CRUD Quản lý Người dùng</span>
-                                            </li>
-                                        </ul>
+                                    <li class="tree-leaf" data-search="assignment-06 index.html Trang dieu huong Assignment 06 hub">
+                                        <a class="leaf-link" href="./assignment-06/index.html">Trang điều hướng Assignment 06</a>
+                                        <span class="leaf-meta">
+                                            <span class="badge badge-hub">[HUB]</span>
+                                            <span class="file-path">index.html</span>
+                                        </span>
                                     </li>
-                                    <li>
-                                        <a href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-06/BAO-CAO-NOP-BAI.md" target="_blank" rel="noopener noreferrer">BAO-CAO-NOP-BAI.md <span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a>
-                                        <span class="badge badge-doc">[DOC]</span>
-                                        <span class="desc">Báo cáo Component Tree, State Lifting &amp; Props</span>
+                                    <li class="tree-leaf" data-search="assignment-06 BAO-CAO-NOP-BAI.md Bao cao Component Tree State Lifting Props">
+                                        <a class="leaf-link" href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-06/BAO-CAO-NOP-BAI.md" target="_blank" rel="noopener noreferrer">Báo cáo Component Tree, State Lifting &amp; Props<span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a>
+                                        <span class="leaf-meta">
+                                            <span class="file-path">BAO-CAO-NOP-BAI.md</span>
+                                        </span>
                                     </li>
-                                    <li>
-                                        <a href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-06/README.md" target="_blank" rel="noopener noreferrer">README.md <span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a>
-                                        <span class="badge badge-doc">[DOC]</span>
-                                        <span class="desc">Tài liệu kiến trúc Assignment 06</span>
+                                    <li class="tree-leaf" data-search="assignment-06 README.md Tai lieu kien truc Assignment 06">
+                                        <a class="leaf-link" href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-06/README.md" target="_blank" rel="noopener noreferrer">Tài liệu kiến trúc Assignment 06<span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a>
+                                        <span class="leaf-meta">
+                                            <span class="file-path">README.md</span>
+                                        </span>
                                     </li>
                                 </ul>
                             </details>
@@ -494,195 +541,220 @@
 
                         <!-- ASSIGNMENT 4 -->
                         <li class="week-item">
-                            <details class="week-details" id="week-04">
+                            <details class="week-details" id="week-04" data-search="assignment-04 week-04 tuan 04 JavaScript Co ban OOP DOM 3 Bai tap 50/50 Testcases Dat">
                                 <summary class="week-summary">
                                     <span class="folder">assignment-04/</span>
-                                    <span class="week-topic">JavaScript Cơ bản, OOP &amp; DOM (50/50 Testcases Đạt)</span>
+                                    <span class="week-topic">JavaScript Cơ bản, OOP &amp; DOM</span>
+                                    <span class="week-scale">3 Bài tập (50/50 Testcases Đạt)</span>
                                 </summary>
                                 <ul>
-                                    <li>
-                                        <a href="./assignment-04/index.html">index.html</a>
-                                        <span class="badge badge-hub">[HUB]</span>
-                                        <span class="desc">Trang điều hướng Assignment 04</span>
+                                    <li class="tree-leaf" data-search="assignment-04 index.html Trang dieu huong Assignment 04 hub">
+                                        <a class="leaf-link" href="./assignment-04/index.html">Trang điều hướng Assignment 04</a>
+                                        <span class="leaf-meta">
+                                            <span class="badge badge-hub">[HUB]</span>
+                                            <span class="file-path">index.html</span>
+                                        </span>
                                     </li>
                                     <!-- BÀI TẬP 1 -->
-                                    <li class="exercise-item">
+                                    <li class="exercise-item" data-search="assignment-04 bai-tap-1 Phieu bao gia Phieu xac nhan don in 12/12 Dat">
                                         <span class="folder">bai-tap-1/</span>
                                         <span class="desc">Phiếu báo giá &amp; Phiếu xác nhận đơn in (12/12 Đạt)</span>
                                         <ul>
-                                            <li>
-                                                <a href="./assignment-04/bai-tap-1/index.html">index.html</a>
-                                                <span class="badge badge-demo">[DEMO]</span>
-                                                <span class="desc">Bài A: Phiếu báo giá in thiệp</span>
+                                            <li class="tree-leaf" data-search="assignment-04 bai-tap-1/index.html Bai A Phieu bao gia in thiep demo">
+                                                <a class="leaf-link" href="./assignment-04/bai-tap-1/index.html">Bài A: Phiếu báo giá in thiệp</a>
+                                                <span class="leaf-meta">
+                                                    <span class="badge badge-demo">[DEMO]</span>
+                                                    <span class="file-path">bai-tap-1/index.html</span>
+                                                </span>
                                             </li>
-                                            <li>
-                                                <a href="./assignment-04/bai-tap-1/about.html">about.html</a>
-                                                <span class="badge badge-demo">[DEMO]</span>
-                                                <span class="desc">Bài B: Phiếu xác nhận đơn in &amp; 12 testcases</span>
+                                            <li class="tree-leaf" data-search="assignment-04 bai-tap-1/about.html Bai B Phieu xac nhan don in 12 testcases demo">
+                                                <a class="leaf-link" href="./assignment-04/bai-tap-1/about.html">Bài B: Phiếu xác nhận đơn in &amp; 12 testcases</a>
+                                                <span class="leaf-meta">
+                                                    <span class="badge badge-demo">[DEMO]</span>
+                                                    <span class="file-path">bai-tap-1/about.html</span>
+                                                </span>
                                             </li>
-                                            <li>
-                                                <a href="./assignment-04/bai-tap-1/news.html">news.html</a>
-                                                <span class="badge badge-demo">[DEMO]</span>
-                                                <span class="desc">Trang Tin tức mini-site</span>
+                                            <li class="tree-leaf" data-search="assignment-04 bai-tap-1/news.html Trang Tin tuc mini-site demo">
+                                                <a class="leaf-link" href="./assignment-04/bai-tap-1/news.html">Trang Tin tức mini-site</a>
+                                                <span class="leaf-meta">
+                                                    <span class="badge badge-demo">[DEMO]</span>
+                                                    <span class="file-path">bai-tap-1/news.html</span>
+                                                </span>
                                             </li>
-                                            <li>
-                                                <a href="./assignment-04/bai-tap-1/blog.html">blog.html</a>
-                                                <span class="badge badge-demo">[DEMO]</span>
-                                                <span class="desc">Trang Blog mini-site</span>
+                                            <li class="tree-leaf" data-search="assignment-04 bai-tap-1/blog.html Trang Blog mini-site demo">
+                                                <a class="leaf-link" href="./assignment-04/bai-tap-1/blog.html">Trang Blog mini-site</a>
+                                                <span class="leaf-meta">
+                                                    <span class="badge badge-demo">[DEMO]</span>
+                                                    <span class="file-path">bai-tap-1/blog.html</span>
+                                                </span>
                                             </li>
-                                            <li>
-                                                <span class="folder">css/</span>
-                                                <ul>
-                                                    <li>
-                                                        <a href="./assignment-04/bai-tap-1/css/bai-js.css">bai-js.css</a>
-                                                        <span class="badge badge-code">[CODE]</span>
-                                                    </li>
-                                                    <li>
-                                                        <a href="./assignment-04/bai-tap-1/css/style.css">style.css</a>
-                                                        <span class="badge badge-code">[CODE]</span>
-                                                    </li>
-                                                </ul>
+                                            <li class="tree-leaf" data-search="assignment-04 bai-tap-1/css/bai-js.css Stylesheet bai JS">
+                                                <a class="leaf-link" href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-04/bai-tap-1/css/bai-js.css" target="_blank" rel="noopener noreferrer">Stylesheet phần JS (Bài 1)<span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a>
+                                                <span class="leaf-meta">
+                                                    <span class="file-path">bai-tap-1/css/bai-js.css</span>
+                                                </span>
                                             </li>
-                                            <li>
-                                                <span class="folder">js/</span>
-                                                <ul>
-                                                    <li>
-                                                        <a href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-04/bai-tap-1/js/bai-a-bao-gia.js" target="_blank" rel="noopener noreferrer">bai-a-bao-gia.js <span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a>
-                                                        <span class="badge badge-code">[CODE]</span>
-                                                        <span class="desc">Bài 1a (Scope, Hoisting, Type Coercion)</span>
-                                                    </li>
-                                                    <li>
-                                                        <a href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-04/bai-tap-1/js/bai-b-phieu-in.js" target="_blank" rel="noopener noreferrer">bai-b-phieu-in.js <span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a>
-                                                        <span class="badge badge-code">[CODE]</span>
-                                                        <span class="desc">Bài 1b (Xử lý đơn in &amp; deep clone)</span>
-                                                    </li>
-                                                    <li>
-                                                        <a href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-04/bai-tap-1/js/ho-tro.js" target="_blank" rel="noopener noreferrer">ho-tro.js <span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a>
-                                                        <span class="badge badge-code">[CODE]</span>
-                                                        <span class="desc">Tiện ích hỗ trợ dùng chung</span>
-                                                    </li>
-                                                    <li>
-                                                        <a href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-04/bai-tap-1/js/kiem-tra.js" target="_blank" rel="noopener noreferrer">kiem-tra.js <span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a>
-                                                        <span class="badge badge-code">[CODE]</span>
-                                                        <span class="desc">Bộ kiểm thử tự động (12/12 Đạt)</span>
-                                                    </li>
-                                                </ul>
+                                            <li class="tree-leaf" data-search="assignment-04 bai-tap-1/css/style.css Stylesheet mini-site bai-tap-1">
+                                                <a class="leaf-link" href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-04/bai-tap-1/css/style.css" target="_blank" rel="noopener noreferrer">Stylesheet giao diện mini-site (Bài 1)<span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a>
+                                                <span class="leaf-meta">
+                                                    <span class="file-path">bai-tap-1/css/style.css</span>
+                                                </span>
+                                            </li>
+                                            <li class="tree-leaf" data-search="assignment-04 bai-tap-1/js/bai-a-bao-gia.js Bai 1a Scope Hoisting Type Coercion">
+                                                <a class="leaf-link" href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-04/bai-tap-1/js/bai-a-bao-gia.js" target="_blank" rel="noopener noreferrer">Bài 1a (Scope, Hoisting, Type Coercion)<span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a>
+                                                <span class="leaf-meta">
+                                                    <span class="file-path">bai-tap-1/js/bai-a-bao-gia.js</span>
+                                                </span>
+                                            </li>
+                                            <li class="tree-leaf" data-search="assignment-04 bai-tap-1/js/bai-b-phieu-in.js Bai 1b Xu ly don in deep clone">
+                                                <a class="leaf-link" href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-04/bai-tap-1/js/bai-b-phieu-in.js" target="_blank" rel="noopener noreferrer">Bài 1b (Xử lý đơn in &amp; deep clone)<span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a>
+                                                <span class="leaf-meta">
+                                                    <span class="file-path">bai-tap-1/js/bai-b-phieu-in.js</span>
+                                                </span>
+                                            </li>
+                                            <li class="tree-leaf" data-search="assignment-04 bai-tap-1/js/ho-tro.js Tien ich ho tro dung chung">
+                                                <a class="leaf-link" href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-04/bai-tap-1/js/ho-tro.js" target="_blank" rel="noopener noreferrer">Tiện ích hỗ trợ dùng chung (Bài 1)<span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a>
+                                                <span class="leaf-meta">
+                                                    <span class="file-path">bai-tap-1/js/ho-tro.js</span>
+                                                </span>
+                                            </li>
+                                            <li class="tree-leaf" data-search="assignment-04 bai-tap-1/js/kiem-tra.js Bo kiem thu tu dong 12/12 Dat">
+                                                <a class="leaf-link" href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-04/bai-tap-1/js/kiem-tra.js" target="_blank" rel="noopener noreferrer">Bộ kiểm thử tự động (12/12 Đạt)<span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a>
+                                                <span class="leaf-meta">
+                                                    <span class="file-path">bai-tap-1/js/kiem-tra.js</span>
+                                                </span>
                                             </li>
                                         </ul>
                                     </li>
                                     <!-- BÀI TẬP 2 -->
-                                    <li class="exercise-item">
+                                    <li class="exercise-item" data-search="assignment-04 bai-tap-2 Tin tuc JSON Gio hang OOP 20/20 Dat">
                                         <span class="folder">bai-tap-2/</span>
                                         <span class="desc">Tin tức JSON &amp; Giỏ hàng OOP (20/20 Đạt)</span>
                                         <ul>
-                                            <li>
-                                                <a href="./assignment-04/bai-tap-2/news.html">news.html</a>
-                                                <span class="badge badge-demo">[DEMO]</span>
-                                                <span class="desc">Bài A: Tin tức JSON &amp; thống kê tags</span>
+                                            <li class="tree-leaf" data-search="assignment-04 bai-tap-2/news.html Bai A Tin tuc JSON thong ke tags demo">
+                                                <a class="leaf-link" href="./assignment-04/bai-tap-2/news.html">Bài A: Tin tức JSON &amp; thống kê tags</a>
+                                                <span class="leaf-meta">
+                                                    <span class="badge badge-demo">[DEMO]</span>
+                                                    <span class="file-path">bai-tap-2/news.html</span>
+                                                </span>
                                             </li>
-                                            <li>
-                                                <a href="./assignment-04/bai-tap-2/index.html">index.html</a>
-                                                <span class="badge badge-demo">[DEMO]</span>
-                                                <span class="desc">Bài B: Giỏ hàng OOP &amp; 20 testcases</span>
+                                            <li class="tree-leaf" data-search="assignment-04 bai-tap-2/index.html Bai B Gio hang OOP 20 testcases demo">
+                                                <a class="leaf-link" href="./assignment-04/bai-tap-2/index.html">Bài B: Giỏ hàng OOP &amp; 20 testcases</a>
+                                                <span class="leaf-meta">
+                                                    <span class="badge badge-demo">[DEMO]</span>
+                                                    <span class="file-path">bai-tap-2/index.html</span>
+                                                </span>
                                             </li>
-                                            <li>
-                                                <a href="./assignment-04/bai-tap-2/about.html">about.html</a>
-                                                <span class="badge badge-demo">[DEMO]</span>
-                                                <span class="desc">Trang Giới thiệu mini-site</span>
+                                            <li class="tree-leaf" data-search="assignment-04 bai-tap-2/about.html Trang Gioi thieu mini-site demo">
+                                                <a class="leaf-link" href="./assignment-04/bai-tap-2/about.html">Trang Giới thiệu mini-site</a>
+                                                <span class="leaf-meta">
+                                                    <span class="badge badge-demo">[DEMO]</span>
+                                                    <span class="file-path">bai-tap-2/about.html</span>
+                                                </span>
                                             </li>
-                                            <li>
-                                                <a href="./assignment-04/bai-tap-2/blog.html">blog.html</a>
-                                                <span class="badge badge-demo">[DEMO]</span>
-                                                <span class="desc">Trang Blog mini-site</span>
+                                            <li class="tree-leaf" data-search="assignment-04 bai-tap-2/blog.html Trang Blog mini-site demo">
+                                                <a class="leaf-link" href="./assignment-04/bai-tap-2/blog.html">Trang Blog mini-site</a>
+                                                <span class="leaf-meta">
+                                                    <span class="badge badge-demo">[DEMO]</span>
+                                                    <span class="file-path">bai-tap-2/blog.html</span>
+                                                </span>
                                             </li>
-                                            <li>
-                                                <span class="folder">js/</span>
-                                                <ul>
-                                                    <li>
-                                                        <a href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-04/bai-tap-2/js/bai-a-tin-tuc.js" target="_blank" rel="noopener noreferrer">bai-a-tin-tuc.js <span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a>
-                                                        <span class="badge badge-code">[CODE]</span>
-                                                        <span class="desc">Bài 2a (JSON, Array methods, Class)</span>
-                                                    </li>
-                                                    <li>
-                                                        <a href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-04/bai-tap-2/js/bai-b-gio-hang.js" target="_blank" rel="noopener noreferrer">bai-b-gio-hang.js <span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a>
-                                                        <span class="badge badge-code">[CODE]</span>
-                                                        <span class="desc">Bài 2b (Class GioHang &amp; napGioHang)</span>
-                                                    </li>
-                                                    <li>
-                                                        <a href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-04/bai-tap-2/js/ho-tro.js" target="_blank" rel="noopener noreferrer">ho-tro.js <span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a>
-                                                        <span class="badge badge-code">[CODE]</span>
-                                                        <span class="desc">Tiện ích hỗ trợ dùng chung</span>
-                                                    </li>
-                                                    <li>
-                                                        <a href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-04/bai-tap-2/js/kiem-tra.js" target="_blank" rel="noopener noreferrer">kiem-tra.js <span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a>
-                                                        <span class="badge badge-code">[CODE]</span>
-                                                        <span class="desc">Bộ kiểm thử tự động (20/20 Đạt)</span>
-                                                    </li>
-                                                </ul>
+                                            <li class="tree-leaf" data-search="assignment-04 bai-tap-2/js/bai-a-tin-tuc.js Bai 2a JSON Array methods Class">
+                                                <a class="leaf-link" href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-04/bai-tap-2/js/bai-a-tin-tuc.js" target="_blank" rel="noopener noreferrer">Bài 2a (JSON, Array methods, Class)<span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a>
+                                                <span class="leaf-meta">
+                                                    <span class="file-path">bai-tap-2/js/bai-a-tin-tuc.js</span>
+                                                </span>
+                                            </li>
+                                            <li class="tree-leaf" data-search="assignment-04 bai-tap-2/js/bai-b-gio-hang.js Bai 2b Class GioHang napGioHang">
+                                                <a class="leaf-link" href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-04/bai-tap-2/js/bai-b-gio-hang.js" target="_blank" rel="noopener noreferrer">Bài 2b (Class GioHang &amp; napGioHang)<span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a>
+                                                <span class="leaf-meta">
+                                                    <span class="file-path">bai-tap-2/js/bai-b-gio-hang.js</span>
+                                                </span>
+                                            </li>
+                                            <li class="tree-leaf" data-search="assignment-04 bai-tap-2/js/ho-tro.js Tien ich ho tro dung chung">
+                                                <a class="leaf-link" href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-04/bai-tap-2/js/ho-tro.js" target="_blank" rel="noopener noreferrer">Tiện ích hỗ trợ dùng chung (Bài 2)<span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a>
+                                                <span class="leaf-meta">
+                                                    <span class="file-path">bai-tap-2/js/ho-tro.js</span>
+                                                </span>
+                                            </li>
+                                            <li class="tree-leaf" data-search="assignment-04 bai-tap-2/js/kiem-tra.js Bo kiem thu tu dong 20/20 Dat">
+                                                <a class="leaf-link" href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-04/bai-tap-2/js/kiem-tra.js" target="_blank" rel="noopener noreferrer">Bộ kiểm thử tự động (20/20 Đạt)<span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a>
+                                                <span class="leaf-meta">
+                                                    <span class="file-path">bai-tap-2/js/kiem-tra.js</span>
+                                                </span>
                                             </li>
                                         </ul>
                                     </li>
                                     <!-- BÀI TẬP 3 -->
-                                    <li class="exercise-item">
+                                    <li class="exercise-item" data-search="assignment-04 bai-tap-3 Gallery tuong tac Dang tin nhanh 18/18 Dat">
                                         <span class="folder">bai-tap-3/</span>
                                         <span class="desc">Gallery tương tác &amp; Đăng tin nhanh (18/18 Đạt)</span>
                                         <ul>
-                                            <li>
-                                                <a href="./assignment-04/bai-tap-3/index.html">index.html</a>
-                                                <span class="badge badge-demo">[DEMO]</span>
-                                                <span class="desc">Bài A: Thư viện ảnh tương tác Gallery</span>
+                                            <li class="tree-leaf" data-search="assignment-04 bai-tap-3/index.html Bai A Thu vien anh tuong tac Gallery demo">
+                                                <a class="leaf-link" href="./assignment-04/bai-tap-3/index.html">Bài A: Thư viện ảnh tương tác Gallery</a>
+                                                <span class="leaf-meta">
+                                                    <span class="badge badge-demo">[DEMO]</span>
+                                                    <span class="file-path">bai-tap-3/index.html</span>
+                                                </span>
                                             </li>
-                                            <li>
-                                                <a href="./assignment-04/bai-tap-3/news.html">news.html</a>
-                                                <span class="badge badge-demo">[DEMO]</span>
-                                                <span class="desc">Bài B: Lọc &amp; đăng tin nhanh (18 testcases)</span>
+                                            <li class="tree-leaf" data-search="assignment-04 bai-tap-3/news.html Bai B Loc dang tin nhanh 18 testcases demo">
+                                                <a class="leaf-link" href="./assignment-04/bai-tap-3/news.html">Bài B: Lọc &amp; đăng tin nhanh (18 testcases)</a>
+                                                <span class="leaf-meta">
+                                                    <span class="badge badge-demo">[DEMO]</span>
+                                                    <span class="file-path">bai-tap-3/news.html</span>
+                                                </span>
                                             </li>
-                                            <li>
-                                                <a href="./assignment-04/bai-tap-3/about.html">about.html</a>
-                                                <span class="badge badge-demo">[DEMO]</span>
-                                                <span class="desc">Trang Giới thiệu mini-site</span>
+                                            <li class="tree-leaf" data-search="assignment-04 bai-tap-3/about.html Trang Gioi thieu mini-site demo">
+                                                <a class="leaf-link" href="./assignment-04/bai-tap-3/about.html">Trang Giới thiệu mini-site</a>
+                                                <span class="leaf-meta">
+                                                    <span class="badge badge-demo">[DEMO]</span>
+                                                    <span class="file-path">bai-tap-3/about.html</span>
+                                                </span>
                                             </li>
-                                            <li>
-                                                <a href="./assignment-04/bai-tap-3/blog.html">blog.html</a>
-                                                <span class="badge badge-demo">[DEMO]</span>
-                                                <span class="desc">Trang Blog mini-site</span>
+                                            <li class="tree-leaf" data-search="assignment-04 bai-tap-3/blog.html Trang Blog mini-site demo">
+                                                <a class="leaf-link" href="./assignment-04/bai-tap-3/blog.html">Trang Blog mini-site</a>
+                                                <span class="leaf-meta">
+                                                    <span class="badge badge-demo">[DEMO]</span>
+                                                    <span class="file-path">bai-tap-3/blog.html</span>
+                                                </span>
                                             </li>
-                                            <li>
-                                                <span class="folder">js/</span>
-                                                <ul>
-                                                    <li>
-                                                        <a href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-04/bai-tap-3/js/bai-a-gallery.js" target="_blank" rel="noopener noreferrer">bai-a-gallery.js <span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a>
-                                                        <span class="badge badge-code">[CODE]</span>
-                                                        <span class="desc">Bài 3a (DOM traversal &amp; Event Delegation)</span>
-                                                    </li>
-                                                    <li>
-                                                        <a href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-04/bai-tap-3/js/bai-b-tin-nhanh.js" target="_blank" rel="noopener noreferrer">bai-b-tin-nhanh.js <span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a>
-                                                        <span class="badge badge-code">[CODE]</span>
-                                                        <span class="desc">Bài 3b (Lọc tin, Read more, Đăng tin)</span>
-                                                    </li>
-                                                    <li>
-                                                        <a href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-04/bai-tap-3/js/ho-tro.js" target="_blank" rel="noopener noreferrer">ho-tro.js <span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a>
-                                                        <span class="badge badge-code">[CODE]</span>
-                                                        <span class="desc">Tiện ích hỗ trợ dùng chung</span>
-                                                    </li>
-                                                    <li>
-                                                        <a href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-04/bai-tap-3/js/kiem-tra.js" target="_blank" rel="noopener noreferrer">kiem-tra.js <span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a>
-                                                        <span class="badge badge-code">[CODE]</span>
-                                                        <span class="desc">Bộ kiểm thử tự động (18/18 Đạt)</span>
-                                                    </li>
-                                                </ul>
+                                            <li class="tree-leaf" data-search="assignment-04 bai-tap-3/js/bai-a-gallery.js Bai 3a DOM traversal Event Delegation">
+                                                <a class="leaf-link" href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-04/bai-tap-3/js/bai-a-gallery.js" target="_blank" rel="noopener noreferrer">Bài 3a (DOM traversal &amp; Event Delegation)<span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a>
+                                                <span class="leaf-meta">
+                                                    <span class="file-path">bai-tap-3/js/bai-a-gallery.js</span>
+                                                </span>
+                                            </li>
+                                            <li class="tree-leaf" data-search="assignment-04 bai-tap-3/js/bai-b-tin-nhanh.js Bai 3b Loc tin Read more Dang tin">
+                                                <a class="leaf-link" href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-04/bai-tap-3/js/bai-b-tin-nhanh.js" target="_blank" rel="noopener noreferrer">Bài 3b (Lọc tin, Read more, Đăng tin)<span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a>
+                                                <span class="leaf-meta">
+                                                    <span class="file-path">bai-tap-3/js/bai-b-tin-nhanh.js</span>
+                                                </span>
+                                            </li>
+                                            <li class="tree-leaf" data-search="assignment-04 bai-tap-3/js/ho-tro.js Tien ich ho tro dung chung">
+                                                <a class="leaf-link" href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-04/bai-tap-3/js/ho-tro.js" target="_blank" rel="noopener noreferrer">Tiện ích hỗ trợ dùng chung (Bài 3)<span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a>
+                                                <span class="leaf-meta">
+                                                    <span class="file-path">bai-tap-3/js/ho-tro.js</span>
+                                                </span>
+                                            </li>
+                                            <li class="tree-leaf" data-search="assignment-04 bai-tap-3/js/kiem-tra.js Bo kiem thu tu dong 18/18 Dat">
+                                                <a class="leaf-link" href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-04/bai-tap-3/js/kiem-tra.js" target="_blank" rel="noopener noreferrer">Bộ kiểm thử tự động (18/18 Đạt)<span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a>
+                                                <span class="leaf-meta">
+                                                    <span class="file-path">bai-tap-3/js/kiem-tra.js</span>
+                                                </span>
                                             </li>
                                         </ul>
                                     </li>
-                                    <li>
-                                        <a href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-04/BAO-CAO-NOP-BAI.md" target="_blank" rel="noopener noreferrer">BAO-CAO-NOP-BAI.md <span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a>
-                                        <span class="badge badge-doc">[DOC]</span>
-                                        <span class="desc">Báo cáo nộp bài Assignment 04</span>
+                                    <li class="tree-leaf" data-search="assignment-04 BAO-CAO-NOP-BAI.md Bao cao nop bai Assignment 04">
+                                        <a class="leaf-link" href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-04/BAO-CAO-NOP-BAI.md" target="_blank" rel="noopener noreferrer">Báo cáo nộp bài Assignment 04<span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a>
+                                        <span class="leaf-meta">
+                                            <span class="file-path">BAO-CAO-NOP-BAI.md</span>
+                                        </span>
                                     </li>
-                                    <li>
-                                        <a href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-04/README.md" target="_blank" rel="noopener noreferrer">README.md <span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a>
-                                        <span class="badge badge-doc">[DOC]</span>
-                                        <span class="desc">Báo cáo kỹ thuật &amp; tổng kết 50/50 testcases</span>
+                                    <li class="tree-leaf" data-search="assignment-04 README.md Bao cao ky thuat tong ket 50/50 testcases">
+                                        <a class="leaf-link" href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-04/README.md" target="_blank" rel="noopener noreferrer">Báo cáo kỹ thuật &amp; tổng kết 50/50 testcases<span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a>
+                                        <span class="leaf-meta">
+                                            <span class="file-path">README.md</span>
+                                        </span>
                                     </li>
                                 </ul>
                             </details>
@@ -690,124 +762,153 @@
 
                         <!-- ASSIGNMENT 3 -->
                         <li class="week-item">
-                            <details class="week-details" id="week-03">
+                            <details class="week-details" id="week-03" data-search="assignment-03 week-03 tuan 03 CSS Box Model Positioning Responsive 4 Bai CSS">
                                 <summary class="week-summary">
                                     <span class="folder">assignment-03/</span>
                                     <span class="week-topic">CSS (Box Model, Positioning &amp; Responsive)</span>
+                                    <span class="week-scale">4 Bài CSS</span>
                                 </summary>
                                 <ul>
-                                    <li>
-                                        <a href="./assignment-03/index.html">index.html</a>
-                                        <span class="badge badge-hub">[HUB]</span>
-                                        <span class="desc">Trang điều hướng Assignment 03</span>
+                                    <li class="tree-leaf" data-search="assignment-03 index.html Trang dieu huong Assignment 03 hub">
+                                        <a class="leaf-link" href="./assignment-03/index.html">Trang điều hướng Assignment 03</a>
+                                        <span class="leaf-meta">
+                                            <span class="badge badge-hub">[HUB]</span>
+                                            <span class="file-path">index.html</span>
+                                        </span>
                                     </li>
                                     <!-- BÀI TẬP 1 -->
-                                    <li class="exercise-item">
+                                    <li class="exercise-item" data-search="assignment-03 bai-tap-1 Tu sua loi CSS khong dung AI">
                                         <span class="folder">bai-tap-1/</span>
                                         <span class="desc">Tự sửa lỗi CSS (không dùng AI)</span>
                                         <ul>
-                                            <li>
-                                                <a href="./assignment-03/bai-tap-1/index.html">index.html</a>
-                                                <span class="badge badge-hub">[HUB]</span>
-                                                <span class="desc">Bảng diff so sánh &amp; phân tích lỗi CSS</span>
+                                            <li class="tree-leaf" data-search="assignment-03 bai-tap-1/trang.html Trang web chay voi CSS da sua demo">
+                                                <a class="leaf-link" href="./assignment-03/bai-tap-1/trang.html">Trang web chạy với CSS đã sửa</a>
+                                                <span class="leaf-meta">
+                                                    <span class="badge badge-demo">[DEMO]</span>
+                                                    <span class="file-path">bai-tap-1/trang.html</span>
+                                                </span>
                                             </li>
-                                            <li>
-                                                <a href="./assignment-03/bai-tap-1/trang.html">trang.html</a>
-                                                <span class="badge badge-demo">[DEMO]</span>
-                                                <span class="desc">Trang web chạy với CSS đã sửa</span>
+                                            <li class="tree-leaf" data-search="assignment-03 bai-tap-1/index.html Bang diff so sanh phan tich loi CSS hub">
+                                                <a class="leaf-link" href="./assignment-03/bai-tap-1/index.html">Bảng diff so sánh &amp; phân tích lỗi CSS</a>
+                                                <span class="leaf-meta">
+                                                    <span class="badge badge-hub">[HUB]</span>
+                                                    <span class="file-path">bai-tap-1/index.html</span>
+                                                </span>
                                             </li>
-                                            <li>
-                                                <a href="./assignment-03/bai-tap-1/style_new.css">style_new.css</a>
-                                                <span class="badge badge-code">[CODE]</span>
-                                                <span class="desc">CSS đã sửa hoàn chỉnh</span>
+                                            <li class="tree-leaf" data-search="assignment-03 bai-tap-1/style_new.css CSS da sua hoan chinh">
+                                                <a class="leaf-link" href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-03/bai-tap-1/style_new.css" target="_blank" rel="noopener noreferrer">CSS đã sửa hoàn chỉnh<span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a>
+                                                <span class="leaf-meta">
+                                                    <span class="file-path">bai-tap-1/style_new.css</span>
+                                                </span>
                                             </li>
-                                            <li>
-                                                <a href="./assignment-03/bai-tap-1/style_old.css">style_old.css</a>
-                                                <span class="badge badge-old">[OLD]</span>
-                                                <span class="desc">CSS gốc bị lỗi để đối chứng</span>
+                                            <li class="tree-leaf" data-search="assignment-03 bai-tap-1/style_old.css CSS goc bi loi de doi chung old">
+                                                <a class="leaf-link" href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-03/bai-tap-1/style_old.css" target="_blank" rel="noopener noreferrer">CSS gốc bị lỗi để đối chứng<span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a>
+                                                <span class="leaf-meta">
+                                                    <span class="badge badge-old">[OLD]</span>
+                                                    <span class="file-path">bai-tap-1/style_old.css</span>
+                                                </span>
                                             </li>
-                                            <li>
-                                                <a href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-03/bai-tap-1/phan-tich-loi.md" target="_blank" rel="noopener noreferrer">phan-tich-loi.md <span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a>
-                                                <span class="badge badge-doc">[DOC]</span>
-                                                <span class="desc">Báo cáo phân tích lỗi kỹ thuật</span>
+                                            <li class="tree-leaf" data-search="assignment-03 bai-tap-1/phan-tich-loi.md Bao cao phan tich loi ky thuat">
+                                                <a class="leaf-link" href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-03/bai-tap-1/phan-tich-loi.md" target="_blank" rel="noopener noreferrer">Báo cáo phân tích lỗi kỹ thuật<span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a>
+                                                <span class="leaf-meta">
+                                                    <span class="file-path">bai-tap-1/phan-tich-loi.md</span>
+                                                </span>
                                             </li>
                                         </ul>
                                     </li>
                                     <!-- BÀI TẬP 2 -->
-                                    <li class="exercise-item">
+                                    <li class="exercise-item" data-search="assignment-03 bai-tap-2 Sua loi CSS dung Prompt GenAI">
                                         <span class="folder">bai-tap-2/</span>
                                         <span class="desc">Sửa lỗi CSS dùng Prompt GenAI</span>
                                         <ul>
-                                            <li>
-                                                <a href="./assignment-03/bai-tap-2/index.html">index.html</a>
-                                                <span class="badge badge-demo">[DEMO]</span>
-                                                <span class="desc">Trang web chạy với CSS đã sửa</span>
+                                            <li class="tree-leaf" data-search="assignment-03 bai-tap-2/index.html Trang web chay voi CSS da sua demo">
+                                                <a class="leaf-link" href="./assignment-03/bai-tap-2/index.html">Trang web chạy với CSS đã sửa (GenAI)</a>
+                                                <span class="leaf-meta">
+                                                    <span class="badge badge-demo">[DEMO]</span>
+                                                    <span class="file-path">bai-tap-2/index.html</span>
+                                                </span>
                                             </li>
-                                            <li>
-                                                <a href="./assignment-03/bai-tap-2/trang.html">trang.html</a>
-                                                <span class="badge badge-old">[OLD]</span>
-                                                <span class="desc">File HTML gốc đề bài</span>
+                                            <li class="tree-leaf" data-search="assignment-03 bai-tap-2/trang.html File HTML goc de bai old">
+                                                <a class="leaf-link" href="./assignment-03/bai-tap-2/trang.html">File HTML gốc đề bài</a>
+                                                <span class="leaf-meta">
+                                                    <span class="badge badge-old">[OLD]</span>
+                                                    <span class="file-path">bai-tap-2/trang.html</span>
+                                                </span>
                                             </li>
-                                            <li>
-                                                <a href="./assignment-03/bai-tap-2/style.css">style.css</a>
-                                                <span class="badge badge-code">[CODE]</span>
-                                                <span class="desc">CSS đã sửa theo kết quả GenAI</span>
+                                            <li class="tree-leaf" data-search="assignment-03 bai-tap-2/style.css CSS da sua theo ket qua GenAI">
+                                                <a class="leaf-link" href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-03/bai-tap-2/style.css" target="_blank" rel="noopener noreferrer">CSS đã sửa theo kết quả GenAI<span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a>
+                                                <span class="leaf-meta">
+                                                    <span class="file-path">bai-tap-2/style.css</span>
+                                                </span>
                                             </li>
-                                            <li>
-                                                <a href="./assignment-03/bai-tap-2/style-loi-goc.css">style-loi-goc.css</a>
-                                                <span class="badge badge-old">[OLD]</span>
-                                                <span class="desc">CSS gốc bị lỗi để đối chứng</span>
+                                            <li class="tree-leaf" data-search="assignment-03 bai-tap-2/style-loi-goc.css CSS goc bi loi de doi chung old">
+                                                <a class="leaf-link" href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-03/bai-tap-2/style-loi-goc.css" target="_blank" rel="noopener noreferrer">CSS gốc bị lỗi để đối chứng<span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a>
+                                                <span class="leaf-meta">
+                                                    <span class="badge badge-old">[OLD]</span>
+                                                    <span class="file-path">bai-tap-2/style-loi-goc.css</span>
+                                                </span>
                                             </li>
-                                            <li>
-                                                <a href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-03/bai-tap-2/prompt-ai.md" target="_blank" rel="noopener noreferrer">prompt-ai.md <span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a>
-                                                <span class="badge badge-doc">[DOC]</span>
-                                                <span class="desc">Bộ Prompt chuyên gia &amp; giải trình</span>
+                                            <li class="tree-leaf" data-search="assignment-03 bai-tap-2/prompt-ai.md Bo Prompt chuyen gia giai trinh">
+                                                <a class="leaf-link" href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-03/bai-tap-2/prompt-ai.md" target="_blank" rel="noopener noreferrer">Bộ Prompt chuyên gia &amp; giải trình<span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a>
+                                                <span class="leaf-meta">
+                                                    <span class="file-path">bai-tap-2/prompt-ai.md</span>
+                                                </span>
                                             </li>
                                         </ul>
                                     </li>
                                     <!-- BÀI TẬP 3 -->
-                                    <li class="exercise-item">
+                                    <li class="exercise-item" data-search="assignment-03 bai-tap-3 Responsive Web Design Demo">
                                         <span class="folder">bai-tap-3/</span>
                                         <span class="desc">Responsive Web Design Demo</span>
                                         <ul>
-                                            <li>
-                                                <a href="./assignment-03/bai-tap-3/index.html">index.html</a>
-                                                <span class="badge badge-hub">[HUB]</span>
-                                                <span class="desc">Trang demo điều hướng</span>
+                                            <li class="tree-leaf" data-search="assignment-03 bai-tap-3/responsive-Bai tap 3.html Demo Flexbox 3 cot 2 cot 1 cot">
+                                                <a class="leaf-link" href="./assignment-03/bai-tap-3/responsive-Bai%20tap%203.html">Demo Flexbox 3 cột / 2 cột / 1 cột</a>
+                                                <span class="leaf-meta">
+                                                    <span class="badge badge-demo">[DEMO]</span>
+                                                    <span class="file-path">bai-tap-3/responsive-Bai tap 3.html</span>
+                                                </span>
                                             </li>
-                                            <li>
-                                                <a href="./assignment-03/bai-tap-3/responsive-Bai%20tap%203.html">responsive-Bai tap 3.html</a>
-                                                <span class="badge badge-demo">[DEMO]</span>
-                                                <span class="desc">Demo Flexbox 3 cột / 2 cột / 1 cột</span>
+                                            <li class="tree-leaf" data-search="assignment-03 bai-tap-3/index.html Trang demo dieu huong hub">
+                                                <a class="leaf-link" href="./assignment-03/bai-tap-3/index.html">Trang điều hướng Bài 3</a>
+                                                <span class="leaf-meta">
+                                                    <span class="badge badge-hub">[HUB]</span>
+                                                    <span class="file-path">bai-tap-3/index.html</span>
+                                                </span>
                                             </li>
                                         </ul>
                                     </li>
                                     <!-- BÀI TẬP 4 -->
-                                    <li class="exercise-item">
+                                    <li class="exercise-item" data-search="assignment-03 bai-tap-4 CSS Responsive IDE Dark Theme">
                                         <span class="folder">bai-tap-4/</span>
                                         <span class="desc">CSS Responsive (IDE Dark Theme)</span>
                                         <ul>
-                                            <li>
-                                                <a href="./assignment-03/bai-tap-4/index.html">index.html</a>
-                                                <span class="badge badge-demo">[DEMO]</span>
-                                                <span class="desc">Trang hiển thị giao diện Dark IDE</span>
+                                            <li class="tree-leaf" data-search="assignment-03 bai-tap-4/index.html Trang hien thi giao dien Dark IDE demo">
+                                                <a class="leaf-link" href="./assignment-03/bai-tap-4/index.html">Trang hiển thị giao diện Dark IDE</a>
+                                                <span class="leaf-meta">
+                                                    <span class="badge badge-demo">[DEMO]</span>
+                                                    <span class="file-path">bai-tap-4/index.html</span>
+                                                </span>
                                             </li>
-                                            <li>
-                                                <a href="./assignment-03/bai-tap-4/trang-goc.html">trang-goc.html</a>
-                                                <span class="badge badge-old">[OLD]</span>
-                                                <span class="desc">HTML gốc giữ nguyên không sửa</span>
+                                            <li class="tree-leaf" data-search="assignment-03 bai-tap-4/trang-goc.html HTML goc giu nguyen khong sua old">
+                                                <a class="leaf-link" href="./assignment-03/bai-tap-4/trang-goc.html">HTML gốc giữ nguyên không sửa</a>
+                                                <span class="leaf-meta">
+                                                    <span class="badge badge-old">[OLD]</span>
+                                                    <span class="file-path">bai-tap-4/trang-goc.html</span>
+                                                </span>
                                             </li>
-                                            <li>
-                                                <a href="./assignment-03/bai-tap-4/style.css">style.css</a>
-                                                <span class="badge badge-code">[CODE]</span>
-                                                <span class="desc">Stylesheet Dark IDE Responsive</span>
+                                            <li class="tree-leaf" data-search="assignment-03 bai-tap-4/style.css Stylesheet Dark IDE Responsive">
+                                                <a class="leaf-link" href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-03/bai-tap-4/style.css" target="_blank" rel="noopener noreferrer">Stylesheet Dark IDE Responsive<span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a>
+                                                <span class="leaf-meta">
+                                                    <span class="file-path">bai-tap-4/style.css</span>
+                                                </span>
                                             </li>
                                         </ul>
                                     </li>
-                                    <li>
-                                        <a href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-03/README.md" target="_blank" rel="noopener noreferrer">README.md <span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a>
-                                        <span class="badge badge-doc">[DOC]</span>
-                                        <span class="desc">Báo cáo tổng kết Assignment 03</span>
+                                    <li class="tree-leaf" data-search="assignment-03 README.md Bao cao tong ket Assignment 03">
+                                        <a class="leaf-link" href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-03/README.md" target="_blank" rel="noopener noreferrer">Báo cáo tổng kết Assignment 03<span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a>
+                                        <span class="leaf-meta">
+                                            <span class="file-path">README.md</span>
+                                        </span>
                                     </li>
                                 </ul>
                             </details>
@@ -815,113 +916,121 @@
 
                         <!-- ASSIGNMENT 2 -->
                         <li class="week-item">
-                            <details class="week-details" id="week-02">
+                            <details class="week-details" id="week-02" data-search="assignment-02 week-02 tuan 02 Semantic HTML5 Bao chi Blackletterpress 8 Trang HTML5">
                                 <summary class="week-summary">
                                     <span class="folder">assignment-02/</span>
-                                    <span class="badge badge-demo">[DEMO TRỰC TIẾP - Không có Hub]</span>
-                                    <span class="week-topic">Semantic HTML5 &amp; Báo chí Blakletterpress</span>
+                                    <span class="week-topic">Semantic HTML5 &amp; Báo chí Blackletterpress</span>
+                                    <span class="week-scale">8 Trang HTML5</span>
+                                    <span class="week-note">Lưu ý: vào thẳng Demo, dùng nút Back trình duyệt để quay lại</span>
                                 </summary>
                                 <ul>
-                                    <li>
-                                        <a href="./assignment-02/index.html">index.html</a>
-                                        <span class="badge badge-demo">[DEMO]</span>
-                                        <span class="desc">Trang chủ Báo chí Blakletterpress (dùng nút Back trình duyệt để quay lại)</span>
+                                    <li class="tree-leaf" data-search="assignment-02 index.html Trang chu Bao chi Blackletterpress demo">
+                                        <a class="leaf-link" href="./assignment-02/index.html">Trang chủ Báo chí Blackletterpress</a>
+                                        <span class="leaf-meta">
+                                            <span class="badge badge-demo">[DEMO]</span>
+                                            <span class="file-path">index.html</span>
+                                        </span>
                                     </li>
-                                    <li>
-                                        <a href="./assignment-02/register.html">register.html</a>
-                                        <span class="badge badge-demo">[DEMO]</span>
-                                        <span class="desc">Form đăng ký có JS validate &amp; tính tuổi</span>
+                                    <li class="tree-leaf" data-search="assignment-02 register.html Form dang ky co JS validate tinh tuoi demo">
+                                        <a class="leaf-link" href="./assignment-02/register.html">Form đăng ký có JS validate &amp; tính tuổi</a>
+                                        <span class="leaf-meta">
+                                            <span class="badge badge-demo">[DEMO]</span>
+                                            <span class="file-path">register.html</span>
+                                        </span>
                                     </li>
-                                    <li>
-                                        <a href="./assignment-02/media.html">media.html</a>
-                                        <span class="badge badge-demo">[DEMO]</span>
-                                        <span class="desc">Trang truyền thông Audio &amp; Video</span>
+                                    <li class="tree-leaf" data-search="assignment-02 media.html Trang truyen thong Audio Video demo">
+                                        <a class="leaf-link" href="./assignment-02/media.html">Trang truyền thông Audio &amp; Video</a>
+                                        <span class="leaf-meta">
+                                            <span class="badge badge-demo">[DEMO]</span>
+                                            <span class="file-path">media.html</span>
+                                        </span>
                                     </li>
-                                    <li>
-                                        <a href="./assignment-02/index_new.html">index_new.html</a>
-                                        <span class="badge badge-demo">[DEMO]</span>
-                                        <span class="desc">Bản nâng cấp Semantic HTML5</span>
+                                    <li class="tree-leaf" data-search="assignment-02 index_new.html Ban nang cap Semantic HTML5 demo">
+                                        <a class="leaf-link" href="./assignment-02/index_new.html">Bản nâng cấp Semantic HTML5</a>
+                                        <span class="leaf-meta">
+                                            <span class="badge badge-demo">[DEMO]</span>
+                                            <span class="file-path">index_new.html</span>
+                                        </span>
                                     </li>
-                                    <li>
-                                        <a href="./assignment-02/about.html">about.html</a>
-                                        <span class="badge badge-demo">[DEMO]</span>
-                                        <span class="desc">Trang Giới thiệu</span>
+                                    <li class="tree-leaf" data-search="assignment-02 about.html Trang Gioi thieu demo">
+                                        <a class="leaf-link" href="./assignment-02/about.html">Trang Giới thiệu</a>
+                                        <span class="leaf-meta">
+                                            <span class="badge badge-demo">[DEMO]</span>
+                                            <span class="file-path">about.html</span>
+                                        </span>
                                     </li>
-                                    <li>
-                                        <a href="./assignment-02/news.html">news.html</a>
-                                        <span class="badge badge-demo">[DEMO]</span>
-                                        <span class="desc">Trang Tin tức</span>
+                                    <li class="tree-leaf" data-search="assignment-02 news.html Trang Tin tuc demo">
+                                        <a class="leaf-link" href="./assignment-02/news.html">Trang Tin tức</a>
+                                        <span class="leaf-meta">
+                                            <span class="badge badge-demo">[DEMO]</span>
+                                            <span class="file-path">news.html</span>
+                                        </span>
                                     </li>
-                                    <li>
-                                        <a href="./assignment-02/blog.html">blog.html</a>
-                                        <span class="badge badge-demo">[DEMO]</span>
-                                        <span class="desc">Trang Blog</span>
+                                    <li class="tree-leaf" data-search="assignment-02 blog.html Trang Blog demo">
+                                        <a class="leaf-link" href="./assignment-02/blog.html">Trang Blog</a>
+                                        <span class="leaf-meta">
+                                            <span class="badge badge-demo">[DEMO]</span>
+                                            <span class="file-path">blog.html</span>
+                                        </span>
                                     </li>
-                                    <li>
-                                        <a href="./assignment-02/index_old.html">index_old.html</a>
-                                        <span class="badge badge-old">[OLD]</span>
-                                        <span class="desc">Bản gốc trước nâng cấp Semantic</span>
+                                    <li class="tree-leaf" data-search="assignment-02 index_old.html Ban goc truoc nang cap Semantic old">
+                                        <a class="leaf-link" href="./assignment-02/index_old.html">Bản gốc trước nâng cấp Semantic</a>
+                                        <span class="leaf-meta">
+                                            <span class="badge badge-old">[OLD]</span>
+                                            <span class="file-path">index_old.html</span>
+                                        </span>
                                     </li>
-                                    <li>
-                                        <span class="folder">css/</span>
-                                        <ul>
-                                            <li>
-                                                <a href="./assignment-02/css/style.css">style.css</a>
-                                                <span class="badge badge-code">[CODE]</span>
-                                            </li>
-                                        </ul>
+                                    <li class="tree-leaf" data-search="assignment-02 css/style.css Stylesheet Bao chi Blackletterpress">
+                                        <a class="leaf-link" href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-02/css/style.css" target="_blank" rel="noopener noreferrer">Stylesheet Báo chí Blackletterpress<span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a>
+                                        <span class="leaf-meta">
+                                            <span class="file-path">css/style.css</span>
+                                        </span>
                                     </li>
-                                    <li>
-                                        <span class="folder">js/</span>
-                                        <ul>
-                                            <li>
-                                                <a href="./assignment-02/js/register.js">register.js</a>
-                                                <span class="badge badge-code">[CODE]</span>
-                                            </li>
-                                        </ul>
+                                    <li class="tree-leaf" data-search="assignment-02 js/register.js Script validate form tinh tuoi">
+                                        <a class="leaf-link" href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-02/js/register.js" target="_blank" rel="noopener noreferrer">Script validate form &amp; tính tuổi<span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a>
+                                        <span class="leaf-meta">
+                                            <span class="file-path">js/register.js</span>
+                                        </span>
                                     </li>
                                 </ul>
                             </details>
-                        </li>
-
-                        <!-- TÀI NGUYÊN & HỆ THỐNG THIẾT KẾ -->
-                        <li class="section-gap">
-                            <span class="folder">shared/</span>
-                            <ul>
-                                <li>
-                                    <span class="folder">css/</span>
-                                    <ul>
-                                        <li>
-                                            <a href="./shared/css/design-tokens.css">design-tokens.css</a>
-                                            <span class="badge badge-code">[CODE]</span>
-                                            <span class="desc">Biến CSS (:root) &amp; utility classes dùng chung</span>
-                                        </li>
-                                    </ul>
-                                </li>
-                            </ul>
-                        </li>
-                        <li>
-                            <a href="https://github.com/Dngk1105/WEB-Asignment/blob/main/DESIGN_SYSTEM.md" target="_blank" rel="noopener noreferrer">DESIGN_SYSTEM.md <span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a>
-                            <span class="badge badge-doc">[DOC]</span>
-                            <span class="desc">Quy chuẩn Academic Monospace Minimalism</span>
-                        </li>
-                        <li>
-                            <a href="https://github.com/Dngk1105/WEB-Asignment/blob/main/AGENTS.md" target="_blank" rel="noopener noreferrer">AGENTS.md <span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a>
-                            <span class="badge badge-doc">[DOC]</span>
-                            <span class="desc">Kiến trúc mini-site &amp; quy chuẩn phát triển</span>
-                        </li>
-                        <li>
-                            <a href="https://github.com/Dngk1105/WEB-Asignment/blob/main/README.md" target="_blank" rel="noopener noreferrer">README.md <span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a>
-                            <span class="badge badge-doc">[DOC]</span>
-                            <span class="desc">Tài liệu tổng quan repository</span>
                         </li>
                     </ul>
                 </li>
             </ul>
 
-            <aside class="portal-note" aria-label="Ghi chú cấu trúc thư mục">
-                <strong>Ghi chú cấu trúc:</strong> Học phần không có bài nộp riêng cho <code>assignment-05</code>; thư mục legacy <code>week-01/</code> và các tệp chuyển hướng cũ ở thư mục gốc (<code>register.html</code>, <code>about.html</code>, <code>news.html</code>...) được giữ lại để bảo đảm tương thích liên kết cũ trỏ về <code>assignment-02/</code>.
-            </aside>
+            <details class="repo-meta" id="repo-meta" data-search="Tai lieu Ha tang Repo">
+                <summary class="repo-meta-summary">
+                    <span>Tài liệu &amp; Hạ tầng Repo</span>
+                    <span class="week-scale">1 thư mục dùng chung + 3 tài liệu quy chuẩn</span>
+                </summary>
+                <ul class="tree tree-meta">
+                    <li class="tree-leaf" data-search="shared/css/design-tokens.css Bien CSS root utility classes dung chung">
+                        <a class="leaf-link" href="https://github.com/Dngk1105/WEB-Asignment/blob/main/shared/css/design-tokens.css" target="_blank" rel="noopener noreferrer">Biến CSS (:root) &amp; utility classes dùng chung<span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a>
+                        <span class="leaf-meta">
+                            <span class="file-path">shared/css/design-tokens.css</span>
+                        </span>
+                    </li>
+                    <li class="tree-leaf" data-search="DESIGN_SYSTEM.md Quy chuan Academic Monospace Minimalism">
+                        <a class="leaf-link" href="https://github.com/Dngk1105/WEB-Asignment/blob/main/DESIGN_SYSTEM.md" target="_blank" rel="noopener noreferrer">Quy chuẩn Academic Monospace Minimalism<span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a>
+                        <span class="leaf-meta">
+                            <span class="file-path">DESIGN_SYSTEM.md</span>
+                        </span>
+                    </li>
+                    <li class="tree-leaf" data-search="AGENTS.md Kien truc mini-site quy chuan phat trien">
+                        <a class="leaf-link" href="https://github.com/Dngk1105/WEB-Asignment/blob/main/AGENTS.md" target="_blank" rel="noopener noreferrer">Kiến trúc mini-site &amp; quy chuẩn phát triển<span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a>
+                        <span class="leaf-meta">
+                            <span class="file-path">AGENTS.md</span>
+                        </span>
+                    </li>
+                    <li class="tree-leaf" data-search="README.md Tai lieu tong quan repository">
+                        <a class="leaf-link" href="https://github.com/Dngk1105/WEB-Asignment/blob/main/README.md" target="_blank" rel="noopener noreferrer">Tài liệu tổng quan repository<span class="ext-cue" aria-hidden="true">[GitHub -&gt;]</span><span class="sr-only"> (mở tab mới)</span></a>
+                        <span class="leaf-meta">
+                            <span class="file-path">README.md</span>
+                        </span>
+                    </li>
+                </ul>
+            </details>
         </section>
     </main>
 
@@ -938,18 +1047,33 @@
             const filterEmpty = document.getElementById('filter-empty');
             const filterEmptyText = document.getElementById('filter-empty-text');
             const treeRoot = document.getElementById('repo-tree');
+            const repoMeta = document.getElementById('repo-meta');
             const weekDetails = Array.from(treeRoot.querySelectorAll('details.week-details'));
-            const jumpLinks = Array.from(document.querySelectorAll('[data-week-jump]'));
-
-            const defaultStatusText = 'Đang mở mặc định tuần mới nhất (assignment-07). Nhấn [+] ở từng tuần để xem chi tiết các tuần trước.';
+            let statusTimer = null;
 
             function normalizeText(value) {
-                return value
+                return (value || '')
                     .toLowerCase()
                     .normalize('NFD')
                     .replace(/[\u0300-\u036f]/g, '')
                     .replace(/đ/g, 'd')
-                    .replace(/\s+/g, ' ');
+                    .replace(/\s+/g, ' ')
+                    .trim();
+            }
+
+            function setLiveStatus(text, immediate) {
+                if (statusTimer !== null) {
+                    clearTimeout(statusTimer);
+                    statusTimer = null;
+                }
+                if (immediate) {
+                    filterStatus.textContent = text;
+                    return;
+                }
+                statusTimer = setTimeout(function () {
+                    filterStatus.textContent = text;
+                    statusTimer = null;
+                }, 250);
             }
 
             function getVisibleWeekDetails() {
@@ -960,31 +1084,60 @@
 
             function syncToggleAllButton() {
                 const visibleWeeks = getVisibleWeekDetails();
+                const hasQuery = Boolean(filterInput.value.trim());
+
                 if (visibleWeeks.length === 0) {
                     toggleAllBtn.disabled = true;
                     toggleAllBtn.textContent = '[+] Mở tất cả';
                     toggleAllBtn.setAttribute('aria-pressed', 'false');
                     return;
                 }
+
                 toggleAllBtn.disabled = false;
-                const allOpen = visibleWeeks.every(function (d) {
+                const openCount = visibleWeeks.filter(function (d) {
                     return d.open;
-                });
+                }).length;
+                const totalCount = visibleWeeks.length;
+                const allOpen = openCount === totalCount;
+
                 toggleAllBtn.textContent = allOpen ? '[-] Thu gọn tất cả' : '[+] Mở tất cả';
                 toggleAllBtn.setAttribute('aria-pressed', allOpen ? 'true' : 'false');
+
+                if (!hasQuery) {
+                    if (allOpen) {
+                        setLiveStatus('Đang mở tất cả ' + openCount + '/' + totalCount + ' tuần.', true);
+                    } else if (openCount === 0) {
+                        setLiveStatus('Đang thu gọn tất cả (0/' + totalCount + ' tuần).', true);
+                    } else {
+                        setLiveStatus('Đang mở ' + openCount + '/' + totalCount + ' tuần — Nhấn [+] ở từng tuần để xem chi tiết.', true);
+                    }
+                }
             }
 
             function resetTreeVisibility() {
-                const allItems = treeRoot.querySelectorAll('li');
-                allItems.forEach(function (li) {
+                treeRoot.querySelectorAll('li').forEach(function (li) {
                     li.classList.remove('is-hidden');
                 });
                 weekDetails.forEach(function (d) {
                     d.open = d.id === 'week-07';
                 });
+                if (repoMeta) {
+                    repoMeta.classList.remove('is-hidden');
+                    repoMeta.open = false;
+                    repoMeta.querySelectorAll('li').forEach(function (li) {
+                        li.classList.remove('is-hidden');
+                    });
+                }
                 filterEmpty.classList.remove('is-visible');
-                filterStatus.textContent = defaultStatusText;
                 syncToggleAllButton();
+            }
+
+            function matchesSearchAttr(el, query) {
+                if (!el) {
+                    return false;
+                }
+                const raw = el.getAttribute('data-search');
+                return raw ? normalizeText(raw).indexOf(query) !== -1 : false;
             }
 
             function filterListItem(li, query) {
@@ -992,15 +1145,7 @@
                 const detailsEl = li.querySelector(':scope > details');
 
                 if (childList) {
-                    const summaryEl = detailsEl ? detailsEl.querySelector(':scope > summary') : null;
-                    const ownLabel = summaryEl
-                        ? summaryEl.textContent
-                        : Array.from(li.childNodes)
-                            .filter(function (node) { return node !== childList; })
-                            .map(function (node) { return node.textContent; })
-                            .join(' ');
-
-                    const ownMatches = normalizeText(ownLabel).indexOf(query) !== -1;
+                    const ownMatches = matchesSearchAttr(detailsEl, query) || matchesSearchAttr(li, query);
                     const childItems = Array.from(childList.children);
 
                     if (ownMatches) {
@@ -1011,7 +1156,7 @@
                         if (detailsEl) {
                             detailsEl.open = true;
                         }
-                        return li.querySelectorAll('a').length;
+                        return li.querySelectorAll('a.leaf-link').length;
                     }
 
                     let matchedLinks = 0;
@@ -1033,13 +1178,48 @@
                     return matchedLinks;
                 }
 
-                const matches = normalizeText(li.textContent).indexOf(query) !== -1;
-                if (matches) {
+                if (matchesSearchAttr(li, query)) {
                     li.classList.remove('is-hidden');
-                    return li.querySelectorAll('a').length || 1;
+                    return li.querySelectorAll('a.leaf-link').length || 1;
                 }
                 li.classList.add('is-hidden');
                 return 0;
+            }
+
+            function filterRepoMeta(query) {
+                if (!repoMeta) {
+                    return 0;
+                }
+                const items = Array.from(repoMeta.querySelectorAll('li.tree-leaf'));
+                const sectionMatches = matchesSearchAttr(repoMeta, query);
+
+                if (sectionMatches) {
+                    repoMeta.classList.remove('is-hidden');
+                    repoMeta.open = true;
+                    items.forEach(function (li) {
+                        li.classList.remove('is-hidden');
+                    });
+                    return items.length;
+                }
+
+                let matched = 0;
+                items.forEach(function (li) {
+                    if (matchesSearchAttr(li, query)) {
+                        li.classList.remove('is-hidden');
+                        matched += 1;
+                    } else {
+                        li.classList.add('is-hidden');
+                    }
+                });
+
+                if (matched > 0) {
+                    repoMeta.classList.remove('is-hidden');
+                    repoMeta.open = true;
+                } else {
+                    repoMeta.classList.add('is-hidden');
+                    repoMeta.open = false;
+                }
+                return matched;
             }
 
             function applyFilter() {
@@ -1051,21 +1231,21 @@
                     return;
                 }
 
-                const rootUl = treeRoot.querySelector(':scope > li > ul');
-                const topItems = rootUl ? Array.from(rootUl.children) : [];
+                const topItems = Array.from(treeRoot.children);
                 let totalMatches = 0;
 
                 topItems.forEach(function (item) {
                     totalMatches += filterListItem(item, query);
                 });
+                totalMatches += filterRepoMeta(query);
 
                 if (totalMatches === 0) {
                     filterEmptyText.textContent = 'Không tìm thấy mục nào khớp với "' + rawQuery + '".';
                     filterEmpty.classList.add('is-visible');
-                    filterStatus.textContent = '0 kết quả khớp với từ khóa.';
+                    setLiveStatus('0 kết quả khớp với "' + rawQuery + '".', false);
                 } else {
                     filterEmpty.classList.remove('is-visible');
-                    filterStatus.textContent = 'Tìm thấy ' + totalMatches + ' liên kết/mục phù hợp với "' + rawQuery + '".';
+                    setLiveStatus('Tìm thấy ' + totalMatches + ' liên kết/mục phù hợp với "' + rawQuery + '".', false);
                 }
                 syncToggleAllButton();
             }
@@ -1077,6 +1257,20 @@
                     filterInput.value = '';
                     resetTreeVisibility();
                 }
+            });
+
+            document.addEventListener('keydown', function (event) {
+                if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey) {
+                    return;
+                }
+                const active = document.activeElement;
+                const tag = active ? active.tagName : '';
+                if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (active && active.isContentEditable)) {
+                    return;
+                }
+                event.preventDefault();
+                filterInput.focus();
+                filterInput.select();
             });
 
             clearFilterBtn.addEventListener('click', function () {
@@ -1120,21 +1314,6 @@
                     targetDetails.scrollIntoView({ block: 'nearest' });
                 }
             }
-
-            jumpLinks.forEach(function (link) {
-                link.addEventListener('click', function () {
-                    const targetId = link.getAttribute('data-week-jump');
-                    const targetDetails = document.getElementById(targetId);
-                    if (targetDetails) {
-                        if (filterInput.value.trim()) {
-                            filterInput.value = '';
-                            resetTreeVisibility();
-                        }
-                        targetDetails.open = true;
-                        syncToggleAllButton();
-                    }
-                });
-            });
 
             window.addEventListener('hashchange', openWeekFromHash);
             openWeekFromHash();
