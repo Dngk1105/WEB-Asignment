@@ -1,0 +1,6 @@
+{
+  "files": ["index.html", "assignment-*/**/*.html"],
+  "insertBefore": "</body>",
+  "commentSyntax": "html",
+  "cspChecked": true
+}
