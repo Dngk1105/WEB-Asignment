@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assignment 08 — Fullstack Quản lý Người dùng &amp; Phân quyền RBAC | IT4409</title>
+  <link rel="stylesheet" href="../shared/css/design-tokens.css">
+  <style>
+    body {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .summary-box {
+      border: 1px solid var(--color-border);
+      background: var(--color-surface-alt);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+    .summary-label {
+      font-size: var(--text-xs);
+      color: var(--color-text-muted);
+      text-transform: uppercase;
+      font-weight: var(--font-bold);
+    }
+    .summary-value {
+      font-size: var(--text-lg);
+      color: var(--color-text-main);
+      font-weight: var(--font-bold);
+      margin-top: 2px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: var(--font-semibold);
+      padding: 1px 6px;
+      border-radius: var(--radius-xs);
+      border: 1px solid var(--color-border);
+      margin-left: 6px;
+    }
+    .badge-demo {
+      background: var(--color-success-light);
+      color: var(--color-success);
+      border-color: var(--color-success-border);
+    }
+    .badge-doc {
+      background: var(--color-primary-light);
+      color: var(--color-primary-dark);
+      border-color: var(--color-primary-border);
+    }
+    .desc {
+      color: var(--color-text-muted);
+      font-size: var(--text-sm);
+      margin-left: 6px;
+    }
+  </style>
+</head>
+<body>
+  <a href="../index.html" class="back-link">&lt;- Về trang chủ</a>
+
+  <header class="page-header">
+    <h1>Assignment 08 - Fullstack Quản lý Người dùng &amp; Phân quyền RBAC</h1>
+    <div class="header-info">
+      <span><strong>Hà Tuấn Dũng - 20235299</strong></span>
+      <span><strong>Học phần:</strong> IT4409 (20261)</span>
+      <span>
+        <strong>Thư mục GitHub:</strong>
+        <a href="https://github.com/Dngk1105/WEB-Asignment/tree/main/assignment-08" target="_blank" rel="noopener noreferrer">
+          assignment-08/ [GitHub -&gt;]
+        </a>
+      </span>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="summary-grid">
+        <div class="summary-box">
+          <div class="summary-label">Backend API</div>
+          <div class="summary-value">Express 5 + MongoDB Atlas</div>
+        </div>
+        <div class="summary-box">
+          <div class="summary-label">Frontend SPA</div>
+          <div class="summary-value">React 18 CDN + Axios</div>
+        </div>
+        <div class="summary-box">
+          <div class="summary-label">Endpoints</div>
+          <div class="summary-value">18 Bắt buộc + 4 Mở rộng</div>
+        </div>
+        <div class="summary-box">
+          <div class="summary-label">Kiểm thử Postman</div>
+          <div class="summary-value">T01–T24 (24/24 Đạt)</div>
+        </div>
+      </div>
+      <p class="text-sm text-muted">
+        Ứng dụng Fullstack xác thực bằng JWT (<code>Authorization: Bearer &lt;token&gt;</code>) và phân quyền RBAC tra quyền từ CSDL ở mỗi request (BR-07), tuân thủ chống leo thang đặc quyền (BR-02), bảo vệ vai trò hệ thống (BR-05) và giữ ít nhất một super-admin hoạt động (BR-04).
+      </p>
+    </section>
+
+    <section class="tree-container">
+      <h2 class="tree-title">Cây thư mục &amp; tài nguyên Assignment 08</h2>
+      <ul class="tree">
+        <li>
+          <span class="folder">assignment-08/</span>
+          <ul>
+            <li>
+              <a href="./frontend/index.html"><strong>frontend/index.html</strong></a>
+              <span class="badge badge-demo">[DEMO]</span>
+              <span class="desc">Ứng dụng React 18 quản lý Người dùng, Vai trò &amp; Hồ sơ cá nhân</span>
+            </li>
+            <li>
+              <a href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-08/README.md" target="_blank" rel="noopener noreferrer">README.md</a>
+              <span class="badge badge-doc">[DOC]</span>
+              <span class="desc">Báo cáo kỹ thuật, hướng dẫn chạy local và triển khai Render/Atlas</span>
+            </li>
+            <li>
+              <a href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-08/postman/IT4409_RBAC_T01_T24.postman_collection.json" target="_blank" rel="noopener noreferrer">postman/IT4409_RBAC_T01_T24.postman_collection.json</a>
+              <span class="desc">Bộ kiểm thử tự động Postman / Newman đủ 24 test cases T01–T24</span>
+            </li>
+            <li>
+              <a href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-08/Ex3-RBAC-20235299-HaTuanDung.docx" target="_blank" rel="noopener noreferrer">Ex3-RBAC-20235299-HaTuanDung.docx</a>
+              <span class="badge badge-doc">[BÁO CÁO]</span>
+              <span class="desc">Báo cáo cá nhân hoàn chỉnh theo template</span>
+            </li>
+            <li>
+              <span class="folder">backend/</span>
+              <ul>
+                <li><a href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-08/backend/server.js" target="_blank" rel="noopener noreferrer">server.js</a> <span class="desc">Khởi tạo Express 5, CORS whitelist, error handler</span></li>
+                <li><a href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-08/backend/seed.js" target="_blank" rel="noopener noreferrer">seed.js</a> <span class="desc">Seed 10 quyền, 5 vai trò, 10 người dùng mẫu</span></li>
+                <li><a href="https://github.com/Dngk1105/WEB-Asignment/blob/main/assignment-08/backend/.env.example" target="_blank" rel="noopener noreferrer">.env.example</a> <span class="desc">Mẫu biến môi trường</span></li>
+                <li><span class="folder">models/</span> <span class="desc">Permission.js, Role.js, User.js</span></li>
+                <li><span class="folder">middleware/</span> <span class="desc">auth.js (authenticate, requirePermission)</span></li>
+                <li><span class="folder">routes/</span> <span class="desc">auth.js, users.js, roles.js, permissions.js</span></li>
+                <li><span class="folder">utils/</span> <span class="desc">http.js, rbac.js</span></li>
+              </ul>
+            </li>
+            <li>
+              <span class="folder">screenshots/</span>
+              <span class="desc">Ảnh minh họa S00–S19 phục vụ báo cáo</span>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>&copy; 2026 Hà Tuấn Dũng — Học phần IT4409 (Lập trình Web) | HUST</footer>
+</body>
+</html>

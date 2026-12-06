@@ -6,6 +6,16 @@
 - **GitHub Repository:** [Dngk1105/WEB-Asignment](https://github.com/Dngk1105/WEB-Asignment)
 - **Live Demo (GitHub Pages):** [https://dngk2408.id.vn/](https://dngk2408.id.vn/)
 
+### 5. [Assignment 7: Web API & Phân quyền RBAC (Review & Thiết kế)](./assignment-07/)
+- **Trực tiếp Hub:** [https://dngk2408.id.vn/assignment-07/](https://dngk2408.id.vn/assignment-07/)
+- **Demo tra cứu:** [https://dngk2408.id.vn/assignment-07/bai-tap-1/](https://dngk2408.id.vn/assignment-07/bai-tap-1/)
+
+### 6. [Assignment 8: Fullstack Quản lý Người dùng & Phân quyền RBAC](./assignment-08/)
+- **Trực tiếp Hub:** [https://dngk2408.id.vn/assignment-08/](https://dngk2408.id.vn/assignment-08/)
+- **Frontend Demo:** [https://dngk2408.id.vn/assignment-08/frontend/](https://dngk2408.id.vn/assignment-08/frontend/)
+- **Tài liệu & Hướng dẫn deploy:** [README.md](./assignment-08/README.md)
+- **Postman Collection (T01–T24):** [IT4409_RBAC_T01_T24.postman_collection.json](./assignment-08/postman/IT4409_RBAC_T01_T24.postman_collection.json)
+
 ---
 
 ## Cấu trúc Repository
@@ -102,6 +112,15 @@ WEB-Asignment/
 │   └── bai-tap-1/                  # Trang tra cứu trực quan Review & Đặc tả API
 │       └── index.html              # Standalone HTML/JS viewer (Academic Monospace Minimalism)
 │
+├── assignment-08/                  # [Module độc lập Assignment 8]
+│   ├── index.html                  # Cây thư mục điều hướng Assignment 8
+│   ├── README.md                   # Tổng quan kiến trúc & Hướng dẫn triển khai
+│   ├── Ex3-RBAC-20235299-HaTuanDung.docx # Báo cáo cá nhân Fullstack RBAC
+│   ├── backend/                    # Express 5 + Mongoose + JWT + RBAC (18 + 4 endpoints)
+│   ├── frontend/index.html         # React 18 CDN + Axios + Academic Monospace UI
+│   ├── postman/                    # Postman Collection T01–T24 (24/24 Đạt)
+│   └── screenshots/                # Ảnh minh họa S00, S03–S19
+│
 ├── shared/                         # [DESIGN SYSTEM] Tài nguyên dùng chung chuẩn hóa
 │   └── css/
 │       └── design-tokens.css       # Biến CSS (:root) & Utility classes cho toàn bộ repo
@@ -109,6 +128,16 @@ WEB-Asignment/
 ├── AGENTS.md                       # Nguyên tắc & quy chuẩn phát triển cho Agent
 └── README.md
 ```
+
+### 5. [Assignment 7: Web API & Phân quyền RBAC (Review & Thiết kế)](./assignment-07/)
+- **Trực tiếp Hub:** [https://dngk2408.id.vn/assignment-07/](https://dngk2408.id.vn/assignment-07/)
+- **Demo tra cứu:** [https://dngk2408.id.vn/assignment-07/bai-tap-1/](https://dngk2408.id.vn/assignment-07/bai-tap-1/)
+
+### 6. [Assignment 8: Fullstack Quản lý Người dùng & Phân quyền RBAC](./assignment-08/)
+- **Trực tiếp Hub:** [https://dngk2408.id.vn/assignment-08/](https://dngk2408.id.vn/assignment-08/)
+- **Frontend Demo:** [https://dngk2408.id.vn/assignment-08/frontend/](https://dngk2408.id.vn/assignment-08/frontend/)
+- **Tài liệu & Hướng dẫn deploy:** [README.md](./assignment-08/README.md)
+- **Postman Collection (T01–T24):** [IT4409_RBAC_T01_T24.postman_collection.json](./assignment-08/postman/IT4409_RBAC_T01_T24.postman_collection.json)
 
 ---
 
@@ -158,6 +187,16 @@ WEB-Asignment/
   - [Ứng dụng React CRUD (index.html)](https://dngk2408.id.vn/assignment-06/bai-tap-1/index.html)
 - **Tài liệu tổng quan:** [README.md](./assignment-06/README.md)
 
+### 5. [Assignment 7: Web API & Phân quyền RBAC (Review & Thiết kế)](./assignment-07/)
+- **Trực tiếp Hub:** [https://dngk2408.id.vn/assignment-07/](https://dngk2408.id.vn/assignment-07/)
+- **Demo tra cứu:** [https://dngk2408.id.vn/assignment-07/bai-tap-1/](https://dngk2408.id.vn/assignment-07/bai-tap-1/)
+
+### 6. [Assignment 8: Fullstack Quản lý Người dùng & Phân quyền RBAC](./assignment-08/)
+- **Trực tiếp Hub:** [https://dngk2408.id.vn/assignment-08/](https://dngk2408.id.vn/assignment-08/)
+- **Frontend Demo:** [https://dngk2408.id.vn/assignment-08/frontend/](https://dngk2408.id.vn/assignment-08/frontend/)
+- **Tài liệu & Hướng dẫn deploy:** [README.md](./assignment-08/README.md)
+- **Postman Collection (T01–T24):** [IT4409_RBAC_T01_T24.postman_collection.json](./assignment-08/postman/IT4409_RBAC_T01_T24.postman_collection.json)
+
 ---
 
 ## Hệ thống Thiết kế Giao diện (Design System: Academic Monospace Minimalism)
@@ -172,6 +211,16 @@ Toàn bộ giao diện Hub điều hướng và các bài tập thực hành tro
 2. **Tuyệt đối Không Dùng Emoji & Icon (Zero Emojis & Icons):** Toàn bộ giao diện mang tính chất học thuật nghiêm túc, loại bỏ hoàn toàn các biểu tượng rực rỡ, icon mạng xã hội hoặc emoji trên nút bấm (`[+]`, `[X]`, `Sửa`, `Xóa`, `Tìm kiếm...`).
 3. **Bảng màu Slate & Tương phản Cao:** Sử dụng nền Slate-50 (`#f8fafc`), bề mặt Card/Modal màu trắng (`#ffffff`), viền Slate-300 (`#cbd5e1`), cùng màu nhấn xanh học thuật Blue-600 (`#2563eb`) và cảnh báo Red-700 (`#b91c1c`).
 4. **Bóng mờ Đơn tầng Tối giản:** Chỉ áp dụng bóng mờ 1 lớp siêu nhẹ (`0 1px 3px rgba(0, 0, 0, 0.05)` cho khối dữ liệu và `0 4px 12px rgba(15, 23, 42, 0.15)` cho modal), cấm sử dụng gradient đa sắc SaaS hay drop-shadow nhiều tầng.
+
+### 5. [Assignment 7: Web API & Phân quyền RBAC (Review & Thiết kế)](./assignment-07/)
+- **Trực tiếp Hub:** [https://dngk2408.id.vn/assignment-07/](https://dngk2408.id.vn/assignment-07/)
+- **Demo tra cứu:** [https://dngk2408.id.vn/assignment-07/bai-tap-1/](https://dngk2408.id.vn/assignment-07/bai-tap-1/)
+
+### 6. [Assignment 8: Fullstack Quản lý Người dùng & Phân quyền RBAC](./assignment-08/)
+- **Trực tiếp Hub:** [https://dngk2408.id.vn/assignment-08/](https://dngk2408.id.vn/assignment-08/)
+- **Frontend Demo:** [https://dngk2408.id.vn/assignment-08/frontend/](https://dngk2408.id.vn/assignment-08/frontend/)
+- **Tài liệu & Hướng dẫn deploy:** [README.md](./assignment-08/README.md)
+- **Postman Collection (T01–T24):** [IT4409_RBAC_T01_T24.postman_collection.json](./assignment-08/postman/IT4409_RBAC_T01_T24.postman_collection.json)
 
 ---
 
