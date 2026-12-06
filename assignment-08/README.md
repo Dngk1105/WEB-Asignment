@@ -80,15 +80,19 @@ Mở Frontend qua HTTP server ở cổng `5500` (VD: Live Server `http://127.0.0
 
 ---
 
-## 4. Hướng dẫn Deploy Online (Render + GitHub Pages)
+## 4. Thông tin Triển khai Online
 
+- **Frontend (GitHub Pages):** [https://dngk2408.id.vn/assignment-08/frontend/](https://dngk2408.id.vn/assignment-08/frontend/)
+- **Backend API (Render Web Service):** `https://web-asignment.onrender.com/api/v1`
+- **Database:** MongoDB Atlas (`it4409_rbac`)
+
+### Cấu hình Render & GitHub Pages
 1. **Backend trên Render:**
-   - Tạo **Web Service** mới trỏ tới repo `Dngk1105/WEB-Asignment`.
    - **Root Directory:** `assignment-08/backend`
    - **Build Command:** `npm install`
    - **Start Command:** `npm start`
-   - **Environment Variables:** `MONGODB_URI`, `JWT_SECRET`, `ACCESS_TOKEN_TTL=3600`, `CORS_ORIGINS=https://dngk2408.id.vn,http://127.0.0.1:5500,http://localhost:5500`
+   - **Environment Variables:** `MONGODB_URI`, `JWT_SECRET`, `ACCESS_TOKEN_TTL=3600`, `CORS_ORIGINS=http://127.0.0.1:5500,http://localhost:5500,https://dngk2408.id.vn`
 2. **MongoDB Atlas Network Access:**
-   - Thêm `0.0.0.0/0` vào IP Access List (vì Render free tier dùng IP động).
+   - Cho phép IP `0.0.0.0/0` trong IP Access List để Render kết nối tới Atlas.
 3. **Frontend trên GitHub Pages:**
-   - Đổi dòng `const API_BASE = ...` trong `assignment-08/frontend/index.html` thành `https://<ten-service>.onrender.com/api/v1` rồi push lên `main`.
+   - `API_BASE` trong `assignment-08/frontend/index.html` đã trỏ tới `https://web-asignment.onrender.com/api/v1`.
